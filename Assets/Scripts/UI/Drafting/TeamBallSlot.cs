@@ -15,6 +15,7 @@ namespace Balltallion.UI.Drafting
         [SerializeField] private Image ballImage;
         [SerializeField] private CanvasGroup equipablesGroup;
         [SerializeField] private List<TeamEquipableSlot> equipableSlots;
+        [SerializeField] private Transform indicatorTransform;
 
         private BallLoadout trackedBallLoadout;
         
@@ -51,5 +52,8 @@ namespace Balltallion.UI.Drafting
             ballImage.enabled = ballData;
             CanvasGroupUtilities.SetCanvasGroupEnabled(equipablesGroup, ballData != null);
         }
+        
+        public Transform GetIndicatorTransform() => indicatorTransform;
+        public int GetSlotIdx() => ballSlotIdx;
     }
 }

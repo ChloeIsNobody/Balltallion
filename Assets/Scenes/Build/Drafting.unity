@@ -821,6 +821,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 206477163413498953, guid: 59b100598b1162a44ac8241360699d7a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 206477163413498953, guid: 59b100598b1162a44ac8241360699d7a, type: 3}
+      propertyPath: m_Interactable
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 410213131520461469, guid: 59b100598b1162a44ac8241360699d7a, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
@@ -2141,6 +2149,10 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8814084930047833695, guid: 59b100598b1162a44ac8241360699d7a, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 11400000, guid: 8c23c1b8750e2f142805c49b805dad7b, type: 2}
     - target: {fileID: 8882581559732359609, guid: 59b100598b1162a44ac8241360699d7a, type: 3}
       propertyPath: filledDotColor.b
       value: 0.45490196

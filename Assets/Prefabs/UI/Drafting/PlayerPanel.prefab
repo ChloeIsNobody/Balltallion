@@ -379,6 +379,7 @@ RectTransform:
   - {fileID: 1893291121583976476}
   - {fileID: 7001023772749541996}
   - {fileID: 980387203948520105}
+  - {fileID: 1335607262771674117}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -676,6 +677,151 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 19850cb179e5bf44595b5bb05a021bed, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &6008442937862322552
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1335607262771674117}
+  - component: {fileID: 8814084930047833695}
+  - component: {fileID: 7634960895632754436}
+  m_Layer: 5
+  m_Name: TeamSlotIndicator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1335607262771674117
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6008442937862322552}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2202760979916452595}
+  m_Father: {fileID: 6233609237387682944}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 258, y: -805}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &8814084930047833695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6008442937862322552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4881e20257647069ff32711998dce9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Drafting.TeamSlotIndicator
+  player: {fileID: 11400000, guid: c2cd944fb9e61eb44b82f9098aab68df, type: 2}
+  activePaletteIdx: 0
+  inactivePaletteIdx: 1
+  lerpSpeed: 10
+  bobAnimFrequency: 0.7
+  bobAnimAmplitude: 18
+  teamSlots:
+  - {fileID: 5844790246341055717}
+  - {fileID: 7800509149532912215}
+  - {fileID: 3960366770806209422}
+  arrowTransform: {fileID: 2202760979916452595}
+  arrowImage: {fileID: 1782849805672384765}
+--- !u!222 &7634960895632754436
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6008442937862322552}
+  m_CullTransparentMesh: 1
+--- !u!1 &7215025200178337227
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2202760979916452595}
+  - component: {fileID: 2745207860102633540}
+  - component: {fileID: 1782849805672384765}
+  m_Layer: 5
+  m_Name: Arrow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2202760979916452595
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7215025200178337227}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1335607262771674117}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 175, y: 150}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!222 &2745207860102633540
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7215025200178337227}
+  m_CullTransparentMesh: 1
+--- !u!114 &1782849805672384765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7215025200178337227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.24705884, g: 0.7294118, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 03a9769c97b0dfc469ca3c5623cf5767, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1473,6 +1619,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2e665c567cf6f1249b9f42e125b9f62a, type: 3}
+--- !u!114 &5844790246341055717 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4905264025571540491, guid: 2e665c567cf6f1249b9f42e125b9f62a, type: 3}
+  m_PrefabInstance: {fileID: 1517187951562468078}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 846871dbe0814b1d970b20dacfed361b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Drafting.TeamBallSlot
 --- !u!224 &6192303469584027139 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4675116113210352877, guid: 2e665c567cf6f1249b9f42e125b9f62a, type: 3}
@@ -1998,6 +2155,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4675116113210352877, guid: 2e665c567cf6f1249b9f42e125b9f62a, type: 3}
   m_PrefabInstance: {fileID: 2905391419430945884}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7800509149532912215 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4905264025571540491, guid: 2e665c567cf6f1249b9f42e125b9f62a, type: 3}
+  m_PrefabInstance: {fileID: 2905391419430945884}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 846871dbe0814b1d970b20dacfed361b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Drafting.TeamBallSlot
 --- !u!1001 &3104932896553109569
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4526,7 +4694,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d7e2f45349e468892ac7c4acb3e120b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Drafting.PlayerInventoryUI
-  player: {fileID: 11400000, guid: c2cd944fb9e61eb44b82f9098aab68df, type: 2}
   ballGrid: {fileID: 4878337446674232669}
   equipableGrid: {fileID: 3118460392331742803}
   inventoryBallSlotPrefab: {fileID: 8311629022264016551, guid: 4efd495b1f39f8947b79a062dd64853e, type: 3}
@@ -4951,6 +5118,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4675116113210352877, guid: 2e665c567cf6f1249b9f42e125b9f62a, type: 3}
   m_PrefabInstance: {fileID: 8279009454165034373}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3960366770806209422 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4905264025571540491, guid: 2e665c567cf6f1249b9f42e125b9f62a, type: 3}
+  m_PrefabInstance: {fileID: 8279009454165034373}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 846871dbe0814b1d970b20dacfed361b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Drafting.TeamBallSlot
 --- !u!1001 &8730164104703685153
 PrefabInstance:
   m_ObjectHideFlags: 0

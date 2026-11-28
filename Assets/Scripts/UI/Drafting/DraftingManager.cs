@@ -24,12 +24,12 @@ namespace Balltallion.UI.Drafting
         
         private void Awake()
         {
-            player1.teamLoadout.ResetLoadoutPointer();
+            player1.teamLoadout.ResetSelection();
             playerInventoryUI1.BindToPlayer(player1);
             Selectable defaultSelection = playerInventoryUI1.GetFirstBallSlot();
             navigationManager.SetDefaultSelectionForPlayer(player1, defaultSelection);
             
-            player2.teamLoadout.ResetLoadoutPointer();
+            player2.teamLoadout.ResetSelection();
             playerInventoryUI2.BindToPlayer(player2);
             defaultSelection = playerInventoryUI2.GetFirstBallSlot();
             navigationManager.SetDefaultSelectionForPlayer(player2, defaultSelection);
@@ -54,12 +54,12 @@ namespace Balltallion.UI.Drafting
 
         private void OnPlayerTurnStarted(LocalPlayerSO player)
         {
-            currentBallLoadout = player.teamLoadout.GetCurrentBallLoadout();
+            currentBallLoadout = player.teamLoadout.GetSelectedLoadout();
         }
 
         private void OnLockedIn()
         {
-            navigationManager.GetCurrentPlayer().teamLoadout.MoveLoadoutPointer();
+            navigationManager.GetCurrentPlayer().teamLoadout.SelectNextLoadout();
             navigationManager.EndPlayerTurn();
         }
     }

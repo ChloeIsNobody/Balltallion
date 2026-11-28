@@ -393,6 +393,7 @@ MonoBehaviour:
   - {fileID: 7831700817990437392}
   - {fileID: 521403742478290854}
   - {fileID: 2930524983352682150}
+  indicatorTransform: {fileID: 8045512848385747567}
 --- !u!222 &1275958865609910927
 CanvasRenderer:
   m_ObjectHideFlags: 0

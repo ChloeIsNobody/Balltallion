@@ -55,8 +55,8 @@ namespace Balltallion.Simulation.Battle
         private IEnumerator BattleState()
         {
             TeamNames winner;
-            playerTeamLoadout.ResetLoadoutPointer();
-            enemyTeamLoadout.ResetLoadoutPointer();
+            playerTeamLoadout.ResetSelection();
+            enemyTeamLoadout.ResetSelection();
 
             yield return countdownUI.CountdownCoroutine();
 

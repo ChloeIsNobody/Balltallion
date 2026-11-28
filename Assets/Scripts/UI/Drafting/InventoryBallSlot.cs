@@ -89,7 +89,7 @@ namespace Balltallion.UI.Drafting
         private void UpdateState()
         {
             SetEquippedFlag(trackedTeam.IsBallEquipped(inventoryIdx));
-            isLocked = draftIdx != -1 && draftIdx != trackedTeam.GetCurrentLoadoutIdx();
+            isLocked = draftIdx != -1 && draftIdx != trackedTeam.GetCurrentSelectionIdx();
             lockIcon.gameObject.SetActive(isLocked);
         }
 
@@ -99,7 +99,7 @@ namespace Balltallion.UI.Drafting
             isEquipped = value;
             equippedVisual.SetActive(value);
             
-            draftIdx = value ? trackedTeam.GetCurrentLoadoutIdx() : -1;
+            draftIdx = value ? trackedTeam.GetCurrentSelectionIdx() : -1;
             draftIndexLabel.text = $"{draftIdx+1}";
             
             float scale = value ? equippedImageScale : normalImageScale;

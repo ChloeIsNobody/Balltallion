@@ -14,7 +14,7 @@ namespace Balltallion.Players
         [SerializeField] private List<BallLoadout> ballLoadouts;
 
         private const int ballLimit = 3;
-        private int loadoutIdx = -1;
+        private int selectionIdx = -1;
 
         public PlayerTeamLoadout()
         {
@@ -24,7 +24,7 @@ namespace Balltallion.Players
         
         public void DraftBall(BallDataSO ball, int inventoryIdx)
         {
-            BallLoadout currentLoadout = GetCurrentBallLoadout();
+            BallLoadout currentLoadout = GetSelectedLoadout();
             currentLoadout?.SetBall(ball, inventoryIdx);
             OnLoadoutUpdated?.Invoke();
         }
@@ -45,17 +45,17 @@ namespace Balltallion.Players
         public BallLoadout GetBallLoadout(int idx) => ballLoadouts[idx];
         public BallLoadout GetBallFromInventoryIdx(int inventoryIdx) => ballLoadouts.FirstOrDefault(loadout => loadout.GetInventoryIdx() == inventoryIdx);
         public bool IsBallEquipped(int inventoryIdx) => ballLoadouts.Any(loadout => loadout.GetInventoryIdx() == inventoryIdx);
-        public BallLoadout GetCurrentBallLoadout() => ballLoadouts[loadoutIdx];
+        public BallLoadout GetSelectedLoadout() => ballLoadouts[selectionIdx];
         public BallLoadout GetFirstOpenLoadout() => ballLoadouts.FirstOrDefault(loadout => !loadout.GetBallData());
         
-        public BallLoadout GetNextBall() => ballLoadouts[loadoutIdx++];
-        public bool HasNextBall() => loadoutIdx < ballLoadouts.Count - 1;
-        public void ResetLoadoutPointer() => loadoutIdx = 0;
-        public int GetCurrentLoadoutIdx() => loadoutIdx;
+        public BallLoadout GetNextBall() => ballLoadouts[selectionIdx++];
+        public bool HasNextBall() => selectionIdx < ballLoadouts.Count - 1;
+        public void ResetSelection() => selectionIdx = 0;
+        public int GetCurrentSelectionIdx() => selectionIdx;
 
-        public void MoveLoadoutPointer()
+        public void SelectNextLoadout()
         {
-            loadoutIdx = (loadoutIdx + 1) % ballLoadouts.Count;
+            selectionIdx++;
             OnLoadoutUpdated?.Invoke();
         }
     }
