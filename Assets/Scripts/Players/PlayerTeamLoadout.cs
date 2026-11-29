@@ -45,10 +45,10 @@ namespace Balltallion.Players
         public BallLoadout GetBallLoadout(int idx) => ballLoadouts[idx];
         public BallLoadout GetBallFromInventoryIdx(int inventoryIdx) => ballLoadouts.FirstOrDefault(loadout => loadout.GetInventoryIdx() == inventoryIdx);
         public bool IsBallEquipped(int inventoryIdx) => ballLoadouts.Any(loadout => loadout.GetInventoryIdx() == inventoryIdx);
-        public BallLoadout GetSelectedLoadout() => ballLoadouts[selectionIdx];
+        public BallLoadout GetSelectedLoadout() => selectionIdx < ballLoadouts.Count ? ballLoadouts[selectionIdx] : null;
         public BallLoadout GetFirstOpenLoadout() => ballLoadouts.FirstOrDefault(loadout => !loadout.GetBallData());
         
-        public BallLoadout GetNextBall() => ballLoadouts[selectionIdx++];
+        public BallLoadout GetNextLoadout() => ballLoadouts[++selectionIdx];
         public bool HasNextBall() => selectionIdx < ballLoadouts.Count - 1;
         public void ResetSelection() => selectionIdx = 0;
         public int GetCurrentSelectionIdx() => selectionIdx;
