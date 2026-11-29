@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Balltallion.Simulation.Abilities;
 using Balltallion.Simulation.Teams;
 using UnityEngine;
 
@@ -36,6 +37,23 @@ namespace Balltallion.Players
             loadout?.Clear();
             if (removedBall != null) OnLoadoutUpdated?.Invoke();
         }
+
+        public void EquipEquipable(EquipableDataSO equipable, int inventoryIdx)
+        {
+            BallLoadout currentLoadout = GetSelectedLoadout();
+            if (currentLoadout.GetBallData() != null && currentLoadout.CanAddEquipable())
+            {
+                currentLoadout.AddEquipable(equipable, inventoryIdx);
+            }
+            OnLoadoutUpdated?.Invoke();
+        }
+
+        public void RemoveEquipable(int inventoryIdx)
+        {
+            BallLoadout currentLoadout = GetSelectedLoadout();
+            currentLoadout.RemoveEquipable(inventoryIdx);
+            OnLoadoutUpdated?.Invoke();
+        }
         
         public void Clear()
         {
@@ -45,6 +63,17 @@ namespace Balltallion.Players
         public BallLoadout GetBallLoadout(int idx) => ballLoadouts[idx];
         public BallLoadout GetBallFromInventoryIdx(int inventoryIdx) => ballLoadouts.FirstOrDefault(loadout => loadout.GetInventoryIdx() == inventoryIdx);
         public bool IsBallEquipped(int inventoryIdx) => ballLoadouts.Any(loadout => loadout.GetInventoryIdx() == inventoryIdx);
+
+        public bool IsEquipableEquipped(int inventoryIdx)
+        {
+            foreach (BallLoadout loadout in ballLoadouts)
+            {
+                if (loadout.HasEquipableWithInventoryIdx(inventoryIdx)) return true;
+            }
+
+            return false;
+        }
+        
         public BallLoadout GetSelectedLoadout() => selectionIdx < ballLoadouts.Count ? ballLoadouts[selectionIdx] : null;
         public BallLoadout GetFirstOpenLoadout() => ballLoadouts.FirstOrDefault(loadout => !loadout.GetBallData());
         

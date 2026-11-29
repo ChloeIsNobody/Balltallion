@@ -652,6 +652,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9022619326531648673, guid: 0a2335182f5517641bd68a1a0f7ae10c, type: 3}
+      propertyPath: equipableSlotIdx
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -764,6 +768,10 @@ PrefabInstance:
     - target: {fileID: 6034612151716041191, guid: 0a2335182f5517641bd68a1a0f7ae10c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9022619326531648673, guid: 0a2335182f5517641bd68a1a0f7ae10c, type: 3}
+      propertyPath: equipableSlotIdx
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

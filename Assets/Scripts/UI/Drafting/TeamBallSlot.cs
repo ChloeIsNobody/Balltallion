@@ -33,6 +33,8 @@ namespace Balltallion.UI.Drafting
             trackedBallLoadout = player.teamLoadout.GetBallLoadout(ballSlotIdx);
             trackedBallLoadout.OnLoadoutUpdated += UpdateUI;
             UpdateUI();
+            
+            foreach (TeamEquipableSlot equipableSlot in equipableSlots) equipableSlot.BindToPlayer(player, ballSlotIdx);
         }
 
         private void OnEnable()

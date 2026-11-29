@@ -47,9 +47,8 @@ namespace Balltallion.UI.Drafting
             trackedTeam.OnLoadoutUpdated += UpdateState;
             
             backgroundImage.color = owningPlayer.GetColorFromPalette(2);
-            ballData = owningPlayer.inventory.GetBallAtIdx(inventoryIdx);
             
-            LoadBallData(ballData);
+            LoadBallData(owningPlayer.inventory.GetBallAtIdx(inventoryIdx));
             SetEquippedFlag(false);
         }
 
@@ -82,6 +81,7 @@ namespace Balltallion.UI.Drafting
 
         private void LoadBallData(BallDataSO ballData)
         {
+            this.ballData = ballData;
             icon.sprite = ballData?.ballSprite;
             icon.enabled = ballData != null;
         }

@@ -28,12 +28,11 @@ namespace Balltallion.UI.Drafting
             }
             
             equipableGrid.ClearChildren();
-            for (int i = 0; i < inventory.GetEquipableCapacity(); i++)
+            for (int cellIdx = 0; cellIdx < inventory.GetEquipableCapacity(); cellIdx++)
             {
-                int cellIdx = RemapCellIdx(i, equipableGrid);
-                EquipableDataSO equipable = inventory.GetEquipableAtIdx(cellIdx);
+                int equipableIdx = RemapCellIdx(cellIdx, equipableGrid);
                 InventoryEquipableSlot newSlot = Instantiate(inventoryEquipableSlotPrefab, equipableGrid.transform);
-                newSlot.LoadData(equipable, player);
+                newSlot.BindToPlayer(player, equipableIdx);
             }
         }
         
