@@ -33,7 +33,7 @@ namespace Balltallion.UI.Battle
         {
             Show();
             if (team == TeamNames.Player) resultText.text = "Player 1 Wins!";
-            if (team == TeamNames.Enemy) resultText.text = "Player 2 Wins!";
+            if (team == TeamNames.Opp) resultText.text = "Player 2 Wins!";
         }
         
         public void Show() => canvasGroup.alpha = 1;

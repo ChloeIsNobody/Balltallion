@@ -47,7 +47,7 @@ namespace Balltallion.UI.Battle
             trackedBall = trackedTeam switch
             {
                 TeamNames.Player => battleManager.GetCurrentPlayerBall(),
-                TeamNames.Enemy => battleManager.GetCurrentEnemyBall(),
+                TeamNames.Opp => battleManager.GetCurrentOppBall(),
                 _ => trackedBall
             };
         }

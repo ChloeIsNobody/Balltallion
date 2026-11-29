@@ -52,6 +52,7 @@ namespace Balltallion.Players
         public bool HasNextBall() => selectionIdx < ballLoadouts.Count - 1;
         public void ResetSelection() => selectionIdx = 0;
         public int GetCurrentSelectionIdx() => selectionIdx;
+        public int GetUnfilledBallSlots() => ballLoadouts.Count(loadout => loadout.GetBallData() == null);
 
         public void SelectNextLoadout()
         {

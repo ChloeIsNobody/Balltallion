@@ -46,12 +46,12 @@ namespace Balltallion.DebugTools.DevArena
             if (enemyBall)
             {
                 BallLoadout enemyBallLoadout = new BallLoadout(enemyBall, enemyEquipables);
-                currentEnemyBall = ballSpawner.InstantiateBall(enemyBallLoadout, localPlayers[1].GetInputRelay(), TeamNames.Enemy);
+                currentEnemyBall = ballSpawner.InstantiateBall(enemyBallLoadout, localPlayers[1].GetInputRelay(), TeamNames.Opp);
             }
         }
 
         public BattleBall GetCurrentPlayerBall() => currentPlayerBall;
-        public BattleBall GetCurrentEnemyBall() => currentEnemyBall;
+        public BattleBall GetCurrentOppBall() => currentEnemyBall;
         public void RestartBattle()
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);

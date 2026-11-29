@@ -20,13 +20,14 @@ namespace Balltallion.Simulation.Battle
         [SerializeField] private BallSpawner ballSpawner;
         [SerializeField] private BattleCountdownUI countdownUI;
         
-        [SerializeField] private List<LocalPlayerSO> localPlayers;
+        [SerializeField] private LocalPlayerSO player1;
+        [SerializeField] private LocalPlayerSO player2;
 
-        public static PlayerTeamLoadout playerTeamLoadout;
-        public static PlayerTeamLoadout enemyTeamLoadout;
+        private PlayerTeamLoadout playerTeamLoadout1;
+        private PlayerTeamLoadout playerTeamLoadout2;
         
         private BattleBall currentPlayerBall;
-        private BattleBall currentEnemyBall;
+        private BattleBall currentOppBall;
         
         [Header("Audio")]
         [HorizontalLine(color: EColor.Gray, height: 1.5f)]
@@ -38,42 +39,38 @@ namespace Balltallion.Simulation.Battle
         {
             if (battleAudioHandler != null)
                 battleAudioHandler.PlayBattleMusic();
+            playerTeamLoadout1 = player1.teamLoadout;
+            playerTeamLoadout2 = player2.teamLoadout;
         }
 
         private void Start()
         {
             InputManager.Instance?.SetPlayerActionMaps(ActionMaps.Battle);
-            
-            if (playerTeamLoadout == null) Debug.LogWarning("Player team loadout not set!");
-            if (enemyTeamLoadout == null) Debug.LogWarning("Enemy team loadout not set!");
-            if (playerTeamLoadout != null && enemyTeamLoadout != null)
-            {
-                StartCoroutine(BattleState());
-            }
+            StartCoroutine(BattleState());
         }
 
         private IEnumerator BattleState()
         {
             TeamNames winner;
-            playerTeamLoadout.ResetSelection();
-            enemyTeamLoadout.ResetSelection();
+            playerTeamLoadout1.ResetSelection();
+            playerTeamLoadout2.ResetSelection();
 
             yield return countdownUI.CountdownCoroutine();
 
             while (true)
             {
-                if (!currentPlayerBall && playerTeamLoadout.HasNextBall())
+                if (!currentPlayerBall && playerTeamLoadout1.HasNextBall())
                 {
-                    currentPlayerBall = ballSpawner.InstantiateBall(playerTeamLoadout.GetNextBall(), localPlayers[0].GetInputRelay(), TeamNames.Player);
+                    currentPlayerBall = ballSpawner.InstantiateBall(playerTeamLoadout1.GetNextBall(), player1.GetInputRelay(), TeamNames.Player);
                 }
 
-                if (!currentEnemyBall && enemyTeamLoadout.HasNextBall())
+                if (!currentOppBall && playerTeamLoadout2.HasNextBall())
                 {
-                    currentEnemyBall = ballSpawner.InstantiateBall(enemyTeamLoadout.GetNextBall(), localPlayers[1].GetInputRelay(), TeamNames.Enemy);
+                    currentOppBall = ballSpawner.InstantiateBall(playerTeamLoadout2.GetNextBall(), player2.GetInputRelay(), TeamNames.Opp);
                 }
 
-                if (!currentPlayerBall && !playerTeamLoadout.HasNextBall()) { winner = TeamNames.Enemy; break; }
-                if (!currentEnemyBall && !enemyTeamLoadout.HasNextBall()) { winner = TeamNames.Player; break; }
+                if (!currentPlayerBall && !playerTeamLoadout1.HasNextBall()) { winner = TeamNames.Opp; break; }
+                if (!currentOppBall && !playerTeamLoadout2.HasNextBall()) { winner = TeamNames.Player; break; }
 
                 yield return null;
             }
@@ -91,6 +88,6 @@ namespace Balltallion.Simulation.Battle
         }
         
         public BattleBall GetCurrentPlayerBall() => currentPlayerBall;
-        public BattleBall GetCurrentEnemyBall() => currentEnemyBall;
+        public BattleBall GetCurrentOppBall() => currentOppBall;
     }
 }

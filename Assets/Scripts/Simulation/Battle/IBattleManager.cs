@@ -3,7 +3,7 @@
     public interface IBattleManager
     {
         public BattleBall GetCurrentPlayerBall();
-        public BattleBall GetCurrentEnemyBall();
+        public BattleBall GetCurrentOppBall();
         public void RestartBattle();
     }
 }

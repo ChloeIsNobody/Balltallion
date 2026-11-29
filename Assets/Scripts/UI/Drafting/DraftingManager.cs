@@ -1,7 +1,9 @@
 ﻿using Balltallion.Players;
 using Balltallion.UI.Components.Navigation;
 using NaughtyAttributes;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Balltallion.UI.Drafting
@@ -27,11 +29,13 @@ namespace Balltallion.UI.Drafting
         
         private void Awake()
         {
+            player1.SetReady(false);
             player1.teamLoadout.ResetSelection();
             playerInventoryUI1.BindToPlayer(player1);
             Selectable defaultSelection = playerInventoryUI1.GetFirstBallSlot();
             navigationManager.SetDefaultSelectionForPlayer(player1, defaultSelection);
             
+            player2.SetReady(false);
             player2.teamLoadout.ResetSelection();
             playerInventoryUI2.BindToPlayer(player2);
             defaultSelection = playerInventoryUI2.GetFirstBallSlot();
@@ -58,6 +62,7 @@ namespace Balltallion.UI.Drafting
         private void OnPlayerTurnStarted(LocalPlayerSO player)
         {
             currentBallLoadout = player.teamLoadout.GetSelectedLoadout();
+            
             Image currentPlayerPanel = player == player1 ? player1PanelFade : player2PanelFade;
             Image otherPlayerPanel = player == player1 ? player2PanelFade : player1PanelFade;
             currentPlayerPanel.color = new Color(0.0f, 0.0f, 0.0f, 0.0f);
@@ -66,8 +71,41 @@ namespace Balltallion.UI.Drafting
 
         private void OnLockedIn()
         {
-            navigationManager.GetCurrentPlayer().teamLoadout.SelectNextLoadout();
-            navigationManager.EndPlayerTurn();
+            LocalPlayerSO currentPlayer = navigationManager.GetCurrentPlayer();
+            
+            currentPlayer.teamLoadout.SelectNextLoadout();
+            if (IsPlayerReady(currentPlayer)) currentPlayer.SetReady(true);
+
+            if (AreBothPlayersReady())
+            {
+                SceneManager.LoadScene(nextSceneToLoad);
+            }
+            else
+            {
+                navigationManager.EndPlayerTurn();
+            }
         }
+
+        private bool IsPlayerReady(LocalPlayerSO player)
+        {
+            bool allSlotsFilled = player.teamLoadout.GetUnfilledBallSlots() == 0;
+            if (allSlotsFilled) return true;
+
+            bool canDraftAnotherBall = false;
+            PlayerInventory inventory = player.inventory;
+            for (int i = 0; i < inventory.GetBallCount(); i++)
+            {
+                bool isBallEquipped = player.teamLoadout.GetBallFromInventoryIdx(i) != null;
+                if (!isBallEquipped)
+                {
+                    canDraftAnotherBall = true;
+                    break;
+                }
+            }
+
+            return !canDraftAnotherBall;
+        }
+        
+        private bool AreBothPlayersReady() => player1.IsReady() && player2.IsReady();
     }
 }
