@@ -32,16 +32,6 @@ namespace Balltallion.UI.Drafting
         private float lockInProgress;
 
         private bool isActive = false;
-        
-        private void OnEnable()
-        {
-            NavigationManager.Instance.OnPlayerTurnStarted += SetTargetPlayer;
-        }
-
-        private void OnDisable()
-        {
-            NavigationManager.Instance.OnPlayerTurnStarted -= SetTargetPlayer;
-        }
 
         private void Awake()
         {

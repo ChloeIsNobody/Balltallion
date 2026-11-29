@@ -19,7 +19,8 @@ namespace Balltallion.UI.Drafting
         [Header("References")]
         [SerializeField] private NavigationManager navigationManager;
         [SerializeField] private LockInPrompt lockInPrompt;
-        
+        [SerializeField] private LockInTimer lockInTimer;
+         
         [Space]
         [SerializeField] private PlayerInventoryUI playerInventoryUI1;
         [SerializeField] private PlayerInventoryUI playerInventoryUI2;
@@ -49,22 +50,26 @@ namespace Balltallion.UI.Drafting
         {
             navigationManager.OnPlayerTurnStarted += OnPlayerTurnStarted;
             lockInPrompt.OnLockedIn += OnLockedIn;
+            lockInTimer.OnTimerCompleted += OnLockedIn;
         }
 
         private void OnDisable()
         {
             navigationManager.OnPlayerTurnStarted -= OnPlayerTurnStarted;
             lockInPrompt.OnLockedIn -= OnLockedIn;
+            lockInTimer.OnTimerCompleted -= OnLockedIn;
         }
         
         private void Update()
         {
-            lockInPrompt.SetActive(currentBallLoadout.GetBallData());
+            lockInPrompt.SetActive(currentBallLoadout?.GetBallData() ?? false);
         }
 
         private void OnPlayerTurnStarted(LocalPlayerSO player)
         {
             currentBallLoadout = player.teamLoadout.GetSelectedLoadout();
+            lockInTimer.StartTimerForPlayer(player);
+            lockInPrompt.SetTargetPlayer(player);
             
             Image currentPlayerPanel = player == player1 ? player1PanelFade : player2PanelFade;
             Image otherPlayerPanel = player == player1 ? player2PanelFade : player1PanelFade;
@@ -75,22 +80,19 @@ namespace Balltallion.UI.Drafting
         private void OnLockedIn()
         {
             LocalPlayerSO currentPlayer = navigationManager.GetCurrentPlayer();
+            PlayerTeamLoadout team = currentPlayer.teamLoadout;
+
+            if (!team.GetSelectedLoadout().GetBallData()) AutoSlotBall(currentPlayer);
             
-            currentPlayer.teamLoadout.SelectNextLoadout();
+            team.SelectNextLoadout();
             if (IsPlayerReady(currentPlayer))
             {
                 currentPlayer.SetReady(true);
                 (currentPlayer == player1 ? player1ReadyText : player2ReadyText).enabled = true;
             }
 
-            if (AreBothPlayersReady())
-            {
-                SceneManager.LoadScene(nextSceneToLoad);
-            }
-            else
-            {
-                navigationManager.EndPlayerTurn();
-            }
+            if (AreBothPlayersReady()) SceneManager.LoadScene(nextSceneToLoad);
+            else navigationManager.EndPlayerTurn();
         }
 
         private bool IsPlayerReady(LocalPlayerSO player)
@@ -114,5 +116,23 @@ namespace Balltallion.UI.Drafting
         }
         
         private bool AreBothPlayersReady() => player1.IsReady() && player2.IsReady();
+
+        private void AutoSlotBall(LocalPlayerSO player)
+        {
+            PlayerInventory inventory = player.inventory;
+            PlayerTeamLoadout team = player.teamLoadout;
+            Debug.Log("AUTO SLOTTING!");
+            
+            for (int i = 0; i < inventory.GetBallCount(); i++)
+            {
+                bool isBallEquipped = player.teamLoadout.GetBallFromInventoryIdx(i) != null;
+                if (!isBallEquipped)
+                {
+                    Debug.Log($"{inventory.GetBallAtIdx(i).displayName}");
+                    team.DraftBall(inventory.GetBallAtIdx(i), i);
+                    return;
+                }
+            }
+        }
     }
 }
