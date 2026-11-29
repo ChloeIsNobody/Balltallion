@@ -37,6 +37,7 @@ namespace Balltallion.UI.Drafting
         private void Awake()
         {
             navigationManager = NavigationManager.Instance;
+            SetActive(false);
         }
 
         private void Start()

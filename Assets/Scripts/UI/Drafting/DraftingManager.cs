@@ -11,6 +11,7 @@ namespace Balltallion.UI.Drafting
         [SerializeField] private LocalPlayerSO player1;
         [SerializeField] private LocalPlayerSO player2;
         [SerializeField, Scene] private string nextSceneToLoad;
+        [SerializeField, Range(0.0f, 1.0f)] private float inactiveScreenFade = 0.25f;
         
         [Header("References")]
         [SerializeField] private NavigationManager navigationManager;
@@ -19,6 +20,8 @@ namespace Balltallion.UI.Drafting
         [Space]
         [SerializeField] private PlayerInventoryUI playerInventoryUI1;
         [SerializeField] private PlayerInventoryUI playerInventoryUI2;
+        [SerializeField] private Image player1PanelFade;
+        [SerializeField] private Image player2PanelFade;
 
         private BallLoadout currentBallLoadout;
         
@@ -55,6 +58,10 @@ namespace Balltallion.UI.Drafting
         private void OnPlayerTurnStarted(LocalPlayerSO player)
         {
             currentBallLoadout = player.teamLoadout.GetSelectedLoadout();
+            Image currentPlayerPanel = player == player1 ? player1PanelFade : player2PanelFade;
+            Image otherPlayerPanel = player == player1 ? player2PanelFade : player1PanelFade;
+            currentPlayerPanel.color = new Color(0.0f, 0.0f, 0.0f, 0.0f);
+            otherPlayerPanel.color = new Color(0.0f, 0.0f, 0.0f, inactiveScreenFade);
         }
 
         private void OnLockedIn()
