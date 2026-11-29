@@ -1,6 +1,7 @@
 ﻿using Balltallion.Players;
 using Balltallion.UI.Components.Navigation;
 using NaughtyAttributes;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -24,6 +25,8 @@ namespace Balltallion.UI.Drafting
         [SerializeField] private PlayerInventoryUI playerInventoryUI2;
         [SerializeField] private Image player1PanelFade;
         [SerializeField] private Image player2PanelFade;
+        [SerializeField] private TextMeshProUGUI player1ReadyText;
+        [SerializeField] private TextMeshProUGUI player2ReadyText;
 
         private BallLoadout currentBallLoadout;
         
@@ -74,7 +77,11 @@ namespace Balltallion.UI.Drafting
             LocalPlayerSO currentPlayer = navigationManager.GetCurrentPlayer();
             
             currentPlayer.teamLoadout.SelectNextLoadout();
-            if (IsPlayerReady(currentPlayer)) currentPlayer.SetReady(true);
+            if (IsPlayerReady(currentPlayer))
+            {
+                currentPlayer.SetReady(true);
+                (currentPlayer == player1 ? player1ReadyText : player2ReadyText).enabled = true;
+            }
 
             if (AreBothPlayersReady())
             {
