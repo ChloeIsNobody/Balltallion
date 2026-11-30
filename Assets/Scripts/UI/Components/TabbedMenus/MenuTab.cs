@@ -33,7 +33,7 @@ namespace Balltallion.UI.Components.TabbedMenus
         private void Awake()
         {
             inputPrompt.SetActionPath(actionPath);
-            inputPrompt.SetTargetPlayer(targetPlayer);
+            inputPrompt.ManuallyTargetPlayer(targetPlayer);
             inputRelay = targetPlayer.GetInputRelay();
         }
 

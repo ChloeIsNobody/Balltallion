@@ -48,6 +48,12 @@ namespace Balltallion.UI.Components
             if (mode == PromptModes.Automatic) NavigationManager.Instance.OnPlayerTurnStarted -= SetTargetPlayer;
         }
 
+        public void ManuallyTargetPlayer(LocalPlayerSO player)
+        {
+            manualSetPlayer = player;
+            SetTargetPlayer(player);
+        }
+
         public void SetTargetPlayer(LocalPlayerSO newTargetPlayer)
         {
             if (targetPlayer) targetPlayer.OnConnected -= OnTargetPlayerConnected;
