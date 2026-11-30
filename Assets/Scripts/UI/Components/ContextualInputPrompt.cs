@@ -1,4 +1,5 @@
 ﻿using Balltallion.Input;
+using Balltallion.Players;
 using Balltallion.UI.Components.Navigation;
 using NaughtyAttributes;
 using TMPro;
@@ -19,6 +20,7 @@ namespace Balltallion.UI.Components
         [SerializeField] private Image icon;
 
         private LocalPlayerSO targetPlayer;
+        private PlayerInputRelaySO inputRelay;
 
         private enum PromptModes
         {
@@ -31,7 +33,7 @@ namespace Balltallion.UI.Components
             if (label) label.text = displayName;
         }
 
-        private void Awake()
+        private void Start()
         {
             if (mode == PromptModes.Manual) SetTargetPlayer(manualSetPlayer);
         }
@@ -46,13 +48,22 @@ namespace Balltallion.UI.Components
             if (mode == PromptModes.Automatic) NavigationManager.Instance.OnPlayerTurnStarted -= SetTargetPlayer;
         }
 
+        public void ManuallyTargetPlayer(LocalPlayerSO player)
+        {
+            manualSetPlayer = player;
+            SetTargetPlayer(player);
+        }
+
         public void SetTargetPlayer(LocalPlayerSO newTargetPlayer)
         {
             if (targetPlayer) targetPlayer.OnConnected -= OnTargetPlayerConnected;
             targetPlayer = newTargetPlayer;
+            inputRelay = targetPlayer.GetInputRelay();
             if (targetPlayer.IsConnected()) UpdatePromptForPlayer(targetPlayer);
             targetPlayer.OnConnected += OnTargetPlayerConnected;
         }
+        public bool PollActionPerformedThisFrame() => inputRelay?.PollActionPerformedThisFrame(actionPath) ?? false;
+        public bool PollActionIsInProgress() => inputRelay?.PollActionIsInProgress(actionPath) ??  false;
 
         private void OnTargetPlayerConnected()
         {

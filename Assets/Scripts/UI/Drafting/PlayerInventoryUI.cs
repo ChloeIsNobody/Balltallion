@@ -1,0 +1,62 @@
+﻿using Balltallion.Players;
+using Balltallion.Simulation.Abilities;
+using Balltallion.Simulation.Teams;
+using Balltallion.UI.Components.PagedGrid;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Balltallion.UI.Drafting
+{
+    public class PlayerInventoryUI : MonoBehaviour
+    {
+        [Header("References")]
+        [SerializeField] private PagedGridLayout ballGrid;
+        [SerializeField] private PagedGridLayout equipableGrid;
+        [SerializeField] private InventoryBallSlot inventoryBallSlotPrefab;
+        [SerializeField] private InventoryEquipableSlot inventoryEquipableSlotPrefab;
+
+        public void BindToPlayer(LocalPlayerSO player)
+        {
+            PlayerInventory inventory = player.inventory;
+            
+            ballGrid.ClearChildren();
+            for (int cellIdx = 0; cellIdx < inventory.GetBallCapacity(); cellIdx++)
+            {
+                int ballIdx = RemapCellIdx(cellIdx, ballGrid);
+                InventoryBallSlot newSlot = Instantiate(inventoryBallSlotPrefab, ballGrid.transform);
+                newSlot.BindToPlayer(player, ballIdx);
+            }
+            
+            equipableGrid.ClearChildren();
+            for (int cellIdx = 0; cellIdx < inventory.GetEquipableCapacity(); cellIdx++)
+            {
+                int equipableIdx = RemapCellIdx(cellIdx, equipableGrid);
+                InventoryEquipableSlot newSlot = Instantiate(inventoryEquipableSlotPrefab, equipableGrid.transform);
+                newSlot.BindToPlayer(player, equipableIdx);
+            }
+        }
+        
+        /*
+         * Remaps the cells so that rather than being placed column-wise, they are placed row-wise.
+         *
+         * This is necessary because the PagedGridLayout doesn't support row-wise layout.
+         * Trying to achieve it directly through the grid layout settings would break paging.
+         */
+        private int RemapCellIdx(int cellIdx, PagedGridLayout grid)
+        {
+            int rows = grid.GetPageRows();
+            int cols = grid.GetPageColumns();
+            int pageSize = rows * cols;
+            int pageIdx = cellIdx / pageSize;
+            cellIdx %= pageSize;
+
+            int rowIdx = cellIdx % rows;
+            int colIdx = cellIdx / rows;
+            int mappedCellIdx = rowIdx * cols + colIdx;
+
+            return mappedCellIdx + pageIdx * pageSize;
+        }
+
+        public Selectable GetFirstBallSlot() => ballGrid.GetSelectableAtCellIdx(0);
+    }
+}

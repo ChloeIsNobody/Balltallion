@@ -38,6 +38,7 @@ namespace Balltallion.Simulation.Battle
         private float health;
         private BallBody ballBody;
         private PlayerInputRelaySO inputRelay;
+        private IReadOnlyList<EquipableDataSO> equipables;
 
         private float damageResidue; // Stores decimal point damage only dealt when it becomes greater than 1
 
@@ -84,6 +85,7 @@ namespace Balltallion.Simulation.Battle
             {
                 List<AbilitySO> abilities = new();
                 abilities.AddRange(ballData.innateAbilities);
+                this.equipables = equipables;
                 foreach (EquipableDataSO equipable in equipables) abilities.AddRange(equipable.GetAbilities());
                 abilityBuilder.BuildAbilities(abilities);
             }
@@ -267,5 +269,6 @@ namespace Balltallion.Simulation.Battle
         public float GetRelativeHealth() => health / GetStat(StatNames.MaxHealth).GetValue();
         public void  ResetVelocity() => ballBody.SetVelocity(Vector2.zero);
         public Stat GetStat(StatNames stat) => stats[stat];
+        public IReadOnlyList<EquipableDataSO> GetEquipables() => equipables;
     }
 }

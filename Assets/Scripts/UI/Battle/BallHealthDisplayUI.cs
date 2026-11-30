@@ -1,4 +1,6 @@
-﻿using Balltallion.Simulation.Battle;
+﻿using System.Collections.Generic;
+using Balltallion.Simulation.Abilities;
+using Balltallion.Simulation.Battle;
 using Balltallion.Simulation.Teams;
 using TMPro;
 using UnityEngine;
@@ -16,6 +18,8 @@ namespace Balltallion.UI.Battle
         [SerializeField] private TextMeshProUGUI healthText;
         [SerializeField] private Slider healthSlider;
         [SerializeField] private Image iconImage;
+
+        [SerializeField] private List<Image> equipableImages;
         
         private BattleBall trackedBall;
         private IBattleManager battleManager;
@@ -39,6 +43,14 @@ namespace Balltallion.UI.Battle
                 float healthRatio = trackedBall.GetHealth() / trackedBall.GetStat(BattleBall.StatNames.MaxHealth).GetValue();
                 healthText.text = $"HP: {(int)trackedBall.GetHealth()} / {trackedBall.GetStat(BattleBall.StatNames.MaxHealth).GetDisplayValue()}";
                 healthSlider.value = healthRatio;
+                
+                IReadOnlyList<EquipableDataSO> equipables = trackedBall.GetEquipables();
+                for (int i = 0; i < equipableImages.Count; i++)
+                {
+                    EquipableDataSO equipable = i < equipables.Count ? equipables[i] : null;
+                    equipableImages[i].sprite = equipable?.icon;
+                    equipableImages[i].enabled = equipable;
+                }
             }
         }
 
@@ -47,7 +59,7 @@ namespace Balltallion.UI.Battle
             trackedBall = trackedTeam switch
             {
                 TeamNames.Player => battleManager.GetCurrentPlayerBall(),
-                TeamNames.Enemy => battleManager.GetCurrentEnemyBall(),
+                TeamNames.Opp => battleManager.GetCurrentOppBall(),
                 _ => trackedBall
             };
         }
