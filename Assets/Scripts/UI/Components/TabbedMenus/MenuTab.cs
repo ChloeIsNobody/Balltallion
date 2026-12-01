@@ -1,5 +1,6 @@
 ﻿using System;
 using Balltallion.Input;
+using Balltallion.Players;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -32,7 +33,7 @@ namespace Balltallion.UI.Components.TabbedMenus
         private void Awake()
         {
             inputPrompt.SetActionPath(actionPath);
-            inputPrompt.SetTargetPlayer(targetPlayer);
+            inputPrompt.ManuallyTargetPlayer(targetPlayer);
             inputRelay = targetPlayer.GetInputRelay();
         }
 

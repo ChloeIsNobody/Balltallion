@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using Balltallion.Input;
+using Balltallion.Players;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -11,7 +12,6 @@ namespace Balltallion.UI.DevicePairing
     public class DevicePairingScene : MonoBehaviour
     {
         [SerializeField] private List<LocalPlayerSO> localPlayers;
-        [SerializeField] private GameObject splitKeyboardPrompt;
         [SerializeField] private TextMeshProUGUI countdownText;
         
         [SerializeField] private int readyCountdownDuration = 3;
@@ -30,11 +30,6 @@ namespace Balltallion.UI.DevicePairing
             
             backgroundMusic.resource = backgroundMusicContainer;
             backgroundMusic.Play();
-        }
-
-        private void Update()
-        {
-            splitKeyboardPrompt.gameObject.SetActive(inputManager.CanActivateSplitKeyboard);
         }
 
         private IEnumerator DevicePairingState()

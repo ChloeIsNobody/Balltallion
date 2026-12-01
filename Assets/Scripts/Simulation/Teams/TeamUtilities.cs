@@ -6,7 +6,7 @@ namespace Balltallion.Simulation.Teams
     public enum TeamNames
     {
         Player,
-        Enemy,
+        Opp,
     }
     
     public static class TeamUtilities
@@ -20,7 +20,7 @@ namespace Balltallion.Simulation.Teams
 
         public static TeamNames GetOpposingTeam(TeamNames team)
         {
-            return team == TeamNames.Player ? TeamNames.Enemy : TeamNames.Player;
+            return team == TeamNames.Player ? TeamNames.Opp : TeamNames.Player;
         }
 
         public static BattleBall GetNearestOpposingBallTo(BattleBall ball)
