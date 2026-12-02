@@ -92,8 +92,8 @@ namespace Balltallion.UI.Components.Navigation
             };
             return currentLerpState;
         }
-        
-        private Vector2 GetSelectablePosition(Selectable a) =>a.GetComponent<RectTransform>().position;
+
+        private Vector2 GetSelectablePosition(Selectable a) => a.GetComponent<RectTransform>().GetWorldRect().center;    
         private Vector2 GetSelectableSize(Selectable a) => a.GetComponent<RectTransform>().rect.size + new Vector2(paddingX, paddingY);
         
         public void SetColor(Color newColor) => crosshairImage.color = newColor;

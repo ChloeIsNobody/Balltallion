@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Shop.ShopDataSO
   firstPlayerCoins: 175
   secondPlayerCoins: 150
-  ballsToStock: 4
-  equipablesToStock: 5
+  ballsToStock: 3
+  equipablesToStock: 4
   restockOnPurchase: 1
   ballEntries:
   - price: 30
