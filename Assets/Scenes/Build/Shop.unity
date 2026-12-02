@@ -391,7 +391,7 @@ PrefabInstance:
       objectReference: {fileID: 8174829345029742262}
     - target: {fileID: 4238258965744783319, guid: 687b4f4e06968924eace9c425f5de866, type: 3}
       propertyPath: navigationMode
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4238258965744783319, guid: 687b4f4e06968924eace9c425f5de866, type: 3}
       propertyPath: defaultSelectable
@@ -401,6 +401,14 @@ PrefabInstance:
       propertyPath: navigationPointer
       value: 
       objectReference: {fileID: 1340090493}
+    - target: {fileID: 4238258965744783319, guid: 687b4f4e06968924eace9c425f5de866, type: 3}
+      propertyPath: navData1.canvasGroups.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4238258965744783319, guid: 687b4f4e06968924eace9c425f5de866, type: 3}
+      propertyPath: navData2.canvasGroups.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4913708006053602076, guid: 687b4f4e06968924eace9c425f5de866, type: 3}
       propertyPath: m_Name
       value: NavigationManager
@@ -1261,6 +1269,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4481236966524550880, guid: e3372359a2c00274287e0b7522fe9c88, type: 3}
       propertyPath: defaultActionMap
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4481236966524550880, guid: e3372359a2c00274287e0b7522fe9c88, type: 3}
+      propertyPath: autoSplitKeyboard
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9125338044361308632, guid: e3372359a2c00274287e0b7522fe9c88, type: 3}

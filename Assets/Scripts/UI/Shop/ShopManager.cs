@@ -25,17 +25,17 @@ namespace Balltallion.UI.Shop
         private void Awake()
         {
             GenerateItemSlots();
+            navigationManager.SetDefaultSelectionForPlayer(player1, defaultSelection);
+            navigationManager.SetDefaultSelectionForPlayer(player2, defaultSelection);
         }
         
         private void Start()
         {
             player1.SetReady(false);
             player1.SetCoins(shopData.firstPlayerCoins);
-            navigationManager.SetDefaultSelectionForPlayer(player1, defaultSelection);
             
             player2.SetReady(false);
             player2.SetCoins(shopData.secondPlayerCoins);
-            navigationManager.SetDefaultSelectionForPlayer(player2, defaultSelection);
         }
 
         private void GenerateItemSlots()

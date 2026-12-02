@@ -1,4 +1,6 @@
 ﻿using System;
+using Balltallion.Players;
+using Balltallion.UI.Components.Navigation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +17,7 @@ namespace Balltallion.UI.Shop
         [SerializeField] private Image iconImage;
         [SerializeField] private GameObject priceTag;
         [SerializeField] private TextMeshProUGUI priceLabel;
+        [SerializeField] private Button button;
 
         private ShopDataSO shopData;
         private ShopEntry shopEntry;
@@ -34,8 +37,22 @@ namespace Balltallion.UI.Shop
             iconImage.transform.localScale = iconScale * Vector3.one;
             StockNewItem();
         }
+        
+        private void OnEnable() => button.onClick.AddListener(OnButtonClicked);
+        private void OnDisable() => button.onClick.RemoveAllListeners();
 
-        public void StockNewItem()
+        public void OnButtonClicked()
+        {
+            LocalPlayerSO currentPlayer = NavigationManager.Instance.GetCurrentPlayer();
+            bool success = currentPlayer.TryPurchaseItem(shopEntry);
+            if (success)
+            {
+                if (shopData.restockOnPurchase) StockNewItem();
+                else ClearItem();
+            }
+        }
+
+        private void StockNewItem()
         {
             switch (entryType)
             {
@@ -48,12 +65,12 @@ namespace Balltallion.UI.Shop
             }
         }
 
-        public void ClearItem()
+        private void ClearItem()
         {
             LoadShopEntry(null);
         }
         
-        public void LoadShopEntry(ShopEntry shopEntry)
+        private void LoadShopEntry(ShopEntry shopEntry)
         {
             this.shopEntry = shopEntry;
             iconImage.sprite = shopEntry?.GetIcon();

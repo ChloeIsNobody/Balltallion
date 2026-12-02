@@ -272,8 +272,9 @@ GameObject:
   - component: {fileID: 5124461018875861271}
   - component: {fileID: 1377912235371088899}
   - component: {fileID: 3101818900298467279}
+  - component: {fileID: 3991419476753380607}
   m_Layer: 5
-  m_Name: SquareSlot
+  m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -396,6 +397,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3991419476753380607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2254235556784585820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23fdb604a3104ca5b8580adb088a6eec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Components.Navigation.SelectOnHighlight
 --- !u!1 &5070719034296655284
 GameObject:
   m_ObjectHideFlags: 0
@@ -678,6 +691,7 @@ MonoBehaviour:
   iconImage: {fileID: 4670756120027194699}
   priceTag: {fileID: 8163813321561280275}
   priceLabel: {fileID: 7162855579762392718}
+  button: {fileID: 3101818900298467279}
 --- !u!222 &1975061865984715142
 CanvasRenderer:
   m_ObjectHideFlags: 0
