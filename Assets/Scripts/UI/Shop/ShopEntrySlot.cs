@@ -9,6 +9,9 @@ namespace Balltallion.UI.Shop
 {
     public class ShopEntrySlot : MonoBehaviour
     {
+        public event Action OnPurchaseSuccess;
+        public event Action OnPurchaseFailure;
+        
         [Header("Style")]
         [SerializeField] private float ballIconScale = 1.4f;
         [SerializeField] private float equipableIconScale = 1.25f;
@@ -49,7 +52,9 @@ namespace Balltallion.UI.Shop
             {
                 if (shopData.restockOnPurchase) StockNewItem();
                 else ClearItem();
+                OnPurchaseSuccess?.Invoke();
             }
+            else OnPurchaseFailure?.Invoke();
         }
 
         private void StockNewItem()

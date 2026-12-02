@@ -1,5 +1,6 @@
 ﻿using Balltallion.Players;
 using Balltallion.UI.Components.Navigation;
+using Balltallion.UI.Drafting;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,6 +20,7 @@ namespace Balltallion.UI.Shop
         [SerializeField] private Transform ballRack;
         [SerializeField] private Transform equipableRack;
         [SerializeField] private ShopEntrySlot shopEntrySlotPrefab;
+        [SerializeField] private LockInTimer lockInTimer;
 
         private Selectable defaultSelection;
 
@@ -38,12 +40,36 @@ namespace Balltallion.UI.Shop
             player2.SetCoins(shopData.secondPlayerCoins);
         }
 
+        private void OnEnable()
+        {
+            navigationManager.OnPlayerTurnStarted += OnPlayerTurnStarted;
+            lockInTimer.OnTimerCompleted += ShopActionCompleted;
+        }
+
+        private void OnDisable()
+        {
+            navigationManager.OnPlayerTurnStarted -= OnPlayerTurnStarted;
+            lockInTimer.OnTimerCompleted -= ShopActionCompleted;
+        }
+
+        private void ShopActionCompleted()
+        {
+            if (navigationManager.GetNextPlayer().IsReady()) return;
+            navigationManager.EndPlayerTurn();
+        }
+
+        private void OnPlayerTurnStarted(LocalPlayerSO player)
+        {
+            lockInTimer.StartTimerForPlayer(player);
+        }
+
         private void GenerateItemSlots()
         {
             for (int i = 0; i < shopData.ballsToStock; i++)
             {
                 ShopEntrySlot slot = Instantiate(shopEntrySlotPrefab, ballRack);
                 slot.Initialize(shopData, ShopEntrySlot.EntryTypes.Balls);
+                slot.OnPurchaseSuccess += ShopActionCompleted;
                 if (i == 0) defaultSelection = slot.GetComponentInChildren<Selectable>();
             }
             
@@ -51,6 +77,7 @@ namespace Balltallion.UI.Shop
             {
                 ShopEntrySlot slot = Instantiate(shopEntrySlotPrefab, equipableRack);
                 slot.Initialize(shopData, ShopEntrySlot.EntryTypes.Equipables);
+                slot.OnPurchaseSuccess += ShopActionCompleted;
             }
         }
     }
