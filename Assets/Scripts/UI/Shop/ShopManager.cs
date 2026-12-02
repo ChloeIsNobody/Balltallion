@@ -1,8 +1,11 @@
 ﻿using Balltallion.Players;
+using Balltallion.UI.Components;
 using Balltallion.UI.Components.Navigation;
 using Balltallion.UI.Drafting;
 using NaughtyAttributes;
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Balltallion.UI.Shop
@@ -21,6 +24,9 @@ namespace Balltallion.UI.Shop
         [SerializeField] private Transform equipableRack;
         [SerializeField] private ShopEntrySlot shopEntrySlotPrefab;
         [SerializeField] private LockInTimer lockInTimer;
+        [SerializeField] private LockInPrompt lockInPrompt;
+        [SerializeField] private TextMeshProUGUI player1ReadyLabel;
+        [SerializeField] private TextMeshProUGUI player2ReadyLabel;
 
         private Selectable defaultSelection;
 
@@ -44,16 +50,31 @@ namespace Balltallion.UI.Shop
         {
             navigationManager.OnPlayerTurnStarted += OnPlayerTurnStarted;
             lockInTimer.OnTimerCompleted += ShopActionCompleted;
+            lockInPrompt.OnLockedIn += OnReadyButtonPressed;
         }
 
         private void OnDisable()
         {
             navigationManager.OnPlayerTurnStarted -= OnPlayerTurnStarted;
             lockInTimer.OnTimerCompleted -= ShopActionCompleted;
+            lockInPrompt.OnLockedIn -= OnReadyButtonPressed;
+        }
+
+        private void OnReadyButtonPressed()
+        {
+            navigationManager.GetCurrentPlayer().SetReady(true);
+            TextMeshProUGUI readyLabel = navigationManager.GetCurrentPlayer() == player1 ? player1ReadyLabel : player2ReadyLabel;
+            readyLabel.enabled = true;
+            ShopActionCompleted();
         }
 
         private void ShopActionCompleted()
         {
+            if (AreBothPlayersReady())
+            {
+                SceneManager.LoadScene(nextSceneToLoad);
+                return;
+            }
             if (navigationManager.GetNextPlayer().IsReady()) return;
             navigationManager.EndPlayerTurn();
         }
@@ -61,6 +82,8 @@ namespace Balltallion.UI.Shop
         private void OnPlayerTurnStarted(LocalPlayerSO player)
         {
             lockInTimer.StartTimerForPlayer(player);
+            lockInPrompt.SetTargetPlayer(player);
+            lockInPrompt.SetActive(true);
         }
 
         private void GenerateItemSlots()
@@ -80,5 +103,7 @@ namespace Balltallion.UI.Shop
                 slot.OnPurchaseSuccess += ShopActionCompleted;
             }
         }
+        
+        private bool AreBothPlayersReady() => player1.IsReady() && player2.IsReady();
     }
 }

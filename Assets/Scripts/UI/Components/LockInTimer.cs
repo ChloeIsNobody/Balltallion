@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Balltallion.UI.Drafting
+namespace Balltallion.UI.Components
 {
     public class LockInTimer : MonoBehaviour
     {
