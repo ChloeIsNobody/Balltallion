@@ -16,6 +16,9 @@ namespace Balltallion.UI.Shop
         [SerializeField] private TextMeshProUGUI gachaponLabel;
         [SerializeField] private TextMeshProUGUI priceLabel;
         [SerializeField] private Image legendaryPrizeIcon;
+        [SerializeField] private Image gachaponImage;
+        [SerializeField] private TextMeshProUGUI outOfOrderLabel;
+        [SerializeField] private GameObject statsPanel;
         
         private ShopDataSO shopData;
         private int capsulesRemaining;
@@ -52,11 +55,6 @@ namespace Balltallion.UI.Shop
         private void OnDisable()
         {
             button.onClick.RemoveAllListeners();
-        }
-
-        private void Update()
-        {
-            button.interactable = capsulesRemaining > 0;
         }
 
         private void UseGachapon()
@@ -126,6 +124,14 @@ namespace Balltallion.UI.Shop
                                  $"\nCommon Prizes: {equipablePrizesRemaining}";
             legendaryPrizeIcon.enabled = legendaryPrizesRemaining > 0;
             legendaryPrizeIcon.sprite = legendaryPrize.GetIcon();
+            
+            bool isOutOfOrder = IsOutOfOrder();
+            button.interactable = !isOutOfOrder;
+            outOfOrderLabel.enabled = isOutOfOrder;
+            gachaponImage.color = isOutOfOrder ? new Color(0.8f, 0.8f, 0.8f, 1.0f) : Color.white;
+            statsPanel.SetActive(!isOutOfOrder);
         }
+
+        private bool IsOutOfOrder() => capsulesRemaining <= 0 || legendaryPrizesRemaining <= 0;
     }
 }
