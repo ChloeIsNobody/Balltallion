@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6555478268282231136}
   - component: {fileID: 7032938646730532336}
   - component: {fileID: 8283766936989108036}
+  - component: {fileID: 5113218081373768090}
   m_Layer: 5
   m_Name: EquipableIcon
   m_TagString: Untagged
@@ -75,6 +76,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5113218081373768090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 704878679218589234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f60215b62a9b42d2803201b77bc0484c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.SimpleWaveAnimator
+  frequency: 0.21
+  positionBasedOffset: 1
+  timeOffset: 0
+  xOffsetFactor: 1500
+  yOffsetFactor: 1500
+  positionOffset: {x: 0, y: 0, z: 0}
+  positionTimeOffset: 0
+  rotationOffset: 3
+  rotationTimeOffset: 0.25
+  scaleOffset: {x: 0.05, y: -0.05, z: 0}
+  scaleTimeOffset: 0
 --- !u!1 &1660282379756290736
 GameObject:
   m_ObjectHideFlags: 0
@@ -128,6 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2970eb74a0b443bd9d395e6559ff6788, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Drafting.TeamEquipableSlot
+  equipableSlotIdx: 0
   equipableIcon: {fileID: 8283766936989108036}
 --- !u!114 &2460415845989096468
 MonoBehaviour:

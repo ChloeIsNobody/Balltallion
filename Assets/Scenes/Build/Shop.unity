@@ -800,7 +800,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5222954994559315408, guid: 22c0735664991f14f874ac74350f66a3, type: 3}
       propertyPath: timeToLockIn
-      value: 2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5515240270896716830, guid: 22c0735664991f14f874ac74350f66a3, type: 3}
       propertyPath: m_AnchoredPosition.x
