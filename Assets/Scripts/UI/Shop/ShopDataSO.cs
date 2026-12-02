@@ -11,9 +11,6 @@ namespace Balltallion.UI.Shop
         [SerializeField] public int ballsToStock = 4;
         [SerializeField] public int equipablesToStock = 4;
         [SerializeField] public bool restockOnPurchase = true;
-        [SerializeField, ReadOnly] private float commonBalls;
-        [SerializeField, ReadOnly] private float rareBalls;
-        [SerializeField, ReadOnly] private float legendaryBalls;
         [SerializeField] private List<BallShopEntry> ballEntries;
         [SerializeField, ReadOnly] private float commonEquipables;
         [SerializeField, ReadOnly] private float rareEquipables;
@@ -33,25 +30,43 @@ namespace Balltallion.UI.Shop
         private void OnValidate()
         {
             CalculateRarityChances();
-            CountBalls();
-            CountEquipables();
+            CountEquipableRarities();
         }
 
-        private void CountBalls()
+        private BallShopEntry GetRandomBallEntry() => ballEntries[Random.Range(0, ballEntries.Count)];
+        
+        private EquipableShopEntry GetRandomEquipableEntry()
         {
-            commonBalls = 0;
-            rareBalls = 0;
-            legendaryBalls = 0;
-
-            foreach (BallShopEntry entry in ballEntries)
+            ShopRarities rarity = GetRandomRarity();
+            List<EquipableShopEntry> matches = equipableEntries.FindAll(entry => entry.GetRarity() == rarity);
+            while (matches.Count == 0)
             {
-                if (entry.GetRarity() == ShopRarities.Common) commonBalls++;
-                if (entry.GetRarity() == ShopRarities.Rare) rareBalls++;
-                if (entry.GetRarity() == ShopRarities.Legendary) legendaryBalls++;
+                if (rarity == ShopRarities.Common) return null;
+                rarity--;
+                matches = equipableEntries.FindAll(entry => entry.GetRarity() == rarity);
             }
+            return matches[Random.Range(0, matches.Count)];
         }
 
-        private void CountEquipables()
+        private ShopRarities GetRandomRarity()
+        {
+            List<(ShopRarities, float)> cumulativeProbabilities = new()
+            {
+                (ShopRarities.Common, commonChance),
+                (ShopRarities.Rare, commonChance + rareChance),
+                (ShopRarities.Legendary, commonChance + rareChance + legendaryChance)
+            };
+
+            float randomValue = Random.value;
+            foreach ((ShopRarities, float) entry in cumulativeProbabilities)
+            {
+                if (randomValue <= entry.Item2) return entry.Item1;
+            }
+            
+            return ShopRarities.Common;
+        }
+
+        private void CountEquipableRarities()
         {
             commonEquipables = 0;
             rareEquipables = 0;

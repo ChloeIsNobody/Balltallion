@@ -9,10 +9,9 @@ namespace Balltallion.UI.Shop
     public abstract class ShopEntry
     {
         [SerializeField] private int price;
-        [SerializeField] private ShopRarities rarity;
         
         public int GetPrice() => price;
-        public ShopRarities GetRarity() => rarity;
+        public abstract ShopRarities GetRarity();
     }
 
     [Serializable]
@@ -21,18 +20,24 @@ namespace Balltallion.UI.Shop
         [SerializeField] private BallDataSO data;
         
         public Sprite GetIcon() => data.ballSprite;
+        public BallDataSO GetBallData() => data;
+        public override ShopRarities GetRarity() => ShopRarities.None;
     }
     
     [Serializable]
     public class EquipableShopEntry : ShopEntry
     {
+        [SerializeField] private ShopRarities rarity;
         [SerializeField] private EquipableDataSO data;
         
         public Sprite GetIcon() => data.icon;
+        public EquipableDataSO GetEquipableData() => data;
+        public override ShopRarities GetRarity() => rarity;
     }
 
     public enum ShopRarities
     {
+        None,
         Common,
         Rare,
         Legendary,
