@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4670756120027194699}
   - component: {fileID: 3586387369356672331}
   - component: {fileID: 2804799785370043064}
+  - component: {fileID: 8993447981909520346}
   m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
@@ -107,6 +108,29 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
   m_EffectDistance: {x: 0, y: -2.83}
   m_UseGraphicAlpha: 1
+--- !u!114 &8993447981909520346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466917257189435349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f60215b62a9b42d2803201b77bc0484c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.SimpleWaveAnimator
+  frequency: 0.21
+  positionBasedOffset: 1
+  timeOffset: 0
+  xOffsetFactor: 1500
+  yOffsetFactor: 1500
+  positionOffset: {x: 0, y: 0, z: 0}
+  positionTimeOffset: 0
+  rotationOffset: 3
+  rotationTimeOffset: 0.25
+  scaleOffset: {x: 0.05, y: -0.05, z: 0}
+  scaleTimeOffset: 0
 --- !u!1 &831871126249233417
 GameObject:
   m_ObjectHideFlags: 0

@@ -91,7 +91,7 @@ namespace Balltallion.UI.Shop
             for (int i = 0; i < shopData.ballsToStock; i++)
             {
                 ShopEntrySlot slot = Instantiate(shopEntrySlotPrefab, ballRack);
-                slot.Initialize(shopData, ShopEntrySlot.EntryTypes.Balls);
+                slot.Initialize(shopData, ShopEntrySlot.EntryTypes.Balls, i);
                 slot.OnPurchaseSuccess += ShopActionCompleted;
                 if (i == 0) defaultSelection = slot.GetComponentInChildren<Selectable>();
             }

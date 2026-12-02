@@ -567,7 +567,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.SimpleWaveAnimator
   frequency: 0.25
+  positionBasedOffset: 0
   timeOffset: 0
+  xOffsetFactor: 0
+  yOffsetFactor: 0
   positionOffset: {x: 0, y: 0, z: 0}
   positionTimeOffset: 0
   rotationOffset: 1.2
@@ -1158,7 +1161,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.SimpleWaveAnimator
   frequency: 0.2
+  positionBasedOffset: 0
   timeOffset: 0.16
+  xOffsetFactor: 0
+  yOffsetFactor: 0
   positionOffset: {x: 0, y: 0, z: 0}
   positionTimeOffset: 0
   rotationOffset: 1.5
@@ -1800,7 +1806,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.SimpleWaveAnimator
   frequency: 0.25
+  positionBasedOffset: 0
   timeOffset: 0
+  xOffsetFactor: 0
+  yOffsetFactor: 0
   positionOffset: {x: 0, y: 0, z: 0}
   positionTimeOffset: 0
   rotationOffset: 3
@@ -2093,7 +2102,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.SimpleWaveAnimator
   frequency: 0.2
+  positionBasedOffset: 0
   timeOffset: 0
+  xOffsetFactor: 0
+  yOffsetFactor: 0
   positionOffset: {x: 0, y: 0, z: 0}
   positionTimeOffset: 0
   rotationOffset: 1.5
@@ -2699,7 +2711,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.SimpleWaveAnimator
   frequency: 0.25
+  positionBasedOffset: 0
   timeOffset: 0.5
+  xOffsetFactor: 0
+  yOffsetFactor: 0
   positionOffset: {x: 0, y: 0, z: 0}
   positionTimeOffset: 0
   rotationOffset: 1.2
@@ -2756,7 +2771,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.SimpleWaveAnimator
   frequency: 0.25
+  positionBasedOffset: 0
   timeOffset: 0
+  xOffsetFactor: 0
+  yOffsetFactor: 0
   positionOffset: {x: 0, y: 0, z: 0}
   positionTimeOffset: 0
   rotationOffset: 3
@@ -3293,7 +3311,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.SimpleWaveAnimator
   frequency: 0.2
+  positionBasedOffset: 0
   timeOffset: 0.08
+  xOffsetFactor: 0
+  yOffsetFactor: 0
   positionOffset: {x: 0, y: 0, z: 0}
   positionTimeOffset: 0
   rotationOffset: 1.5
@@ -3360,10 +3381,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1080974141782557690, guid: b984da67ac1850b49b235aca02c4ceeb, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 104.83501
       objectReference: {fileID: 0}
     - target: {fileID: 1080974141782557690, guid: b984da67ac1850b49b235aca02c4ceeb, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3632262146008322131, guid: b984da67ac1850b49b235aca02c4ceeb, type: 3}
+      propertyPath: positionBasedOffset
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3967465974952944598, guid: b984da67ac1850b49b235aca02c4ceeb, type: 3}

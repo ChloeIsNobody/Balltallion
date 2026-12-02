@@ -25,6 +25,8 @@ namespace Balltallion.UI.Shop
         private ShopDataSO shopData;
         private ShopEntry shopEntry;
         private EntryTypes entryType;
+        private int firstStockIdx;
+        private int numStocks;
 
         public enum EntryTypes
         {
@@ -32,10 +34,11 @@ namespace Balltallion.UI.Shop
             Equipables,
         }
         
-        public void Initialize(ShopDataSO shopData, EntryTypes entryType)
+        public void Initialize(ShopDataSO shopData, EntryTypes entryType, int firstStockIdx = 0)
         {
             this.shopData = shopData;
             this.entryType = entryType;
+            this.firstStockIdx = firstStockIdx;
             float iconScale = entryType == EntryTypes.Balls ? ballIconScale : equipableIconScale;
             iconImage.transform.localScale = iconScale * Vector3.one;
             StockNewItem();
@@ -62,12 +65,16 @@ namespace Balltallion.UI.Shop
             switch (entryType)
             {
                 case EntryTypes.Balls:
-                    LoadShopEntry(shopData.GetRandomBallEntry());
+                    LoadShopEntry(numStocks == 0
+                        ? shopData.GetBallEntry(firstStockIdx)
+                        : shopData.GetRandomBallEntry());
                     break;
                 case EntryTypes.Equipables:
                     LoadShopEntry(shopData.GetRandomEquipableEntry());
                     break;
             }
+
+            numStocks++;
         }
 
         private void ClearItem()
