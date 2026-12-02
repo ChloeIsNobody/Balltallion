@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Balltallion.Simulation.Abilities;
 using NaughtyAttributes;
 using UnityEngine;
 
@@ -30,6 +31,12 @@ namespace Balltallion.UI.Shop
         [SerializeField, ReadOnly] private float rareChance;
         [SerializeField, ReadOnly] private float legendaryChance;
 
+        [Header("Gachapon")]
+        [SerializeField] public int gachaponCapsules;
+        [SerializeField] public int legendaryPrizeCount;
+        [SerializeField] public int ballPrizes;
+        [SerializeField] public int commonEquipablePrizes;
+        
         private void OnValidate()
         {
             CalculateRarityChances();
@@ -42,6 +49,11 @@ namespace Balltallion.UI.Shop
         public EquipableShopEntry GetRandomEquipableEntry()
         {
             ShopRarities rarity = GetRandomRarity();
+            return GetEquipableEntryOfRarity(rarity);
+        }
+
+        public EquipableShopEntry GetEquipableEntryOfRarity(ShopRarities rarity)
+        {
             List<EquipableShopEntry> matches = equipableEntries.FindAll(entry => entry.GetRarity() == rarity);
             while (matches.Count == 0)
             {

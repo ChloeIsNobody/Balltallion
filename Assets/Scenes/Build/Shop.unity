@@ -762,6 +762,7 @@ MonoBehaviour:
   navigationManager: {fileID: 504569330}
   ballRack: {fileID: 1735694785}
   equipableRack: {fileID: 1155422046}
+  gachaponMachine: {fileID: 8976340964040135228}
   shopEntrySlotPrefab: {fileID: 2740080012439629327, guid: 2a236167f51e09348961de283281cb33, type: 3}
   lockInTimer: {fileID: 892976863}
   lockInPrompt: {fileID: 1424525746}
@@ -1808,22 +1809,6 @@ PrefabInstance:
       propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 881213471921653206, guid: 922472bbecd734b4aa80381918048e11, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 881213471921653206, guid: 922472bbecd734b4aa80381918048e11, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 881213471921653206, guid: 922472bbecd734b4aa80381918048e11, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 881213471921653206, guid: 922472bbecd734b4aa80381918048e11, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1167413570256880605, guid: 922472bbecd734b4aa80381918048e11, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1948,31 +1933,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -6.800001
       objectReference: {fileID: 0}
-    - target: {fileID: 9114094516668037096, guid: 922472bbecd734b4aa80381918048e11, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9114094516668037096, guid: 922472bbecd734b4aa80381918048e11, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9114094516668037096, guid: 922472bbecd734b4aa80381918048e11, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 313.55
-      objectReference: {fileID: 0}
-    - target: {fileID: 9114094516668037096, guid: 922472bbecd734b4aa80381918048e11, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 312.175
-      objectReference: {fileID: 0}
-    - target: {fileID: 9114094516668037096, guid: 922472bbecd734b4aa80381918048e11, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -22
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 922472bbecd734b4aa80381918048e11, type: 3}
+--- !u!114 &8976340964040135228 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9131819717861505893, guid: 922472bbecd734b4aa80381918048e11, type: 3}
+  m_PrefabInstance: {fileID: 8976340964040135227}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c063f160804ff99ceaf85be7312750, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Shop.GachaponMachine
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

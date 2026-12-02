@@ -28,7 +28,7 @@ MonoBehaviour:
     data: {fileID: 11400000, guid: 275044196b37e77498f1abb202e0612f, type: 2}
   commonEquipables: 2
   rareEquipables: 1
-  legendaryEquipables: 0
+  legendaryEquipables: 1
   equipableEntries:
   - price: 10
     rarity: 1
@@ -39,9 +39,16 @@ MonoBehaviour:
   - price: 25
     rarity: 2
     data: {fileID: 11400000, guid: 569f82476c81f7fd19e77b139b1b9116, type: 2}
+  - price: 25
+    rarity: 3
+    data: {fileID: 11400000, guid: 2dc640a4e1fce744ea7526367ba4e548, type: 2}
   commonSpawnWeight: 10
   rareSpawnWeight: 5
   legendarySpawnWeight: 0
   commonChance: 0.6666667
   rareChance: 0.33333334
   legendaryChance: 0
+  gachaponCapsules: 15
+  legendaryPrizeCount: 1
+  ballPrizes: 2
+  commonEquipablePrizes: 5

@@ -1,7 +1,6 @@
 ﻿using Balltallion.Players;
 using Balltallion.UI.Components;
 using Balltallion.UI.Components.Navigation;
-using Balltallion.UI.Drafting;
 using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
@@ -22,6 +21,7 @@ namespace Balltallion.UI.Shop
         [SerializeField] private NavigationManager navigationManager;
         [SerializeField] private Transform ballRack;
         [SerializeField] private Transform equipableRack;
+        [SerializeField] private GachaponMachine gachaponMachine;
         [SerializeField] private ShopEntrySlot shopEntrySlotPrefab;
         [SerializeField] private LockInTimer lockInTimer;
         [SerializeField] private LockInPrompt lockInPrompt;
@@ -33,6 +33,7 @@ namespace Balltallion.UI.Shop
         private void Awake()
         {
             GenerateItemSlots();
+            gachaponMachine.Initialize(shopData);
             navigationManager.SetDefaultSelectionForPlayer(player1, defaultSelection);
             navigationManager.SetDefaultSelectionForPlayer(player2, defaultSelection);
         }
@@ -51,6 +52,7 @@ namespace Balltallion.UI.Shop
             navigationManager.OnPlayerTurnStarted += OnPlayerTurnStarted;
             lockInTimer.OnTimerCompleted += ShopActionCompleted;
             lockInPrompt.OnLockedIn += OnReadyButtonPressed;
+            gachaponMachine.OnUsed += ShopActionCompleted;
         }
 
         private void OnDisable()
@@ -58,6 +60,7 @@ namespace Balltallion.UI.Shop
             navigationManager.OnPlayerTurnStarted -= OnPlayerTurnStarted;
             lockInTimer.OnTimerCompleted -= ShopActionCompleted;
             lockInPrompt.OnLockedIn -= OnReadyButtonPressed;
+            gachaponMachine.OnUsed -= ShopActionCompleted;
         }
 
         private void OnReadyButtonPressed()
