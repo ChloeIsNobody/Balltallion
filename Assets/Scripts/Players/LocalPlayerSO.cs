@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Balltallion.Input;
+using Balltallion.UI.Shop;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -110,6 +111,24 @@ namespace Balltallion.Players
         public void LeavePressed()
         {
             Disconnect();
+        }
+
+        public bool TryPurchaseItem(ShopEntry shopEntry)
+        {
+            if (coins < shopEntry.GetPrice()) return false;
+
+            RemoveCoins(shopEntry.GetPrice());
+            switch (shopEntry)
+            {
+                case BallShopEntry ballShopEntry:
+                    inventory.AddBall(ballShopEntry.GetBallData());
+                    break;
+                case EquipableShopEntry equipableShopEntry:
+                    inventory.AddEquipable(equipableShopEntry.GetEquipableData());
+                    break;
+            }
+            
+            return true;
         }
 
         public void AddCoins(int amount)
