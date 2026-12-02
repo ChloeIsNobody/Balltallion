@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0d668dfe1338de44810347ac3bbe0bb, type: 3}
   m_Name: Sprint5_Playtest
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Shop.ShopDataSO
+  firstPlayerCoins: 60
+  secondPlayerCoins: 50
   ballsToStock: 4
   equipablesToStock: 4
   restockOnPurchase: 1

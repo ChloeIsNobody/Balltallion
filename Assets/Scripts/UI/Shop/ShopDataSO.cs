@@ -7,6 +7,9 @@ namespace Balltallion.UI.Shop
     [CreateAssetMenu(menuName = "Balltallion/ShopData", fileName = "New ShopData")]
     public class ShopDataSO : ScriptableObject
     {
+        [SerializeField] public int firstPlayerCoins = 50;
+        [SerializeField] public int secondPlayerCoins = 50;
+        
         [Header("Shop Layout")] [HorizontalLine(color: EColor.Gray, height: 1.5f)]
         [SerializeField] public int ballsToStock = 4;
         [SerializeField] public int equipablesToStock = 4;

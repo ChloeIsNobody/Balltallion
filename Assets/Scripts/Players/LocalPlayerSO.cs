@@ -14,28 +14,33 @@ namespace Balltallion.Players
         public event Action OnDisconnected;
         public event Action OnReadied;
         public event Action OnUnreadied;
+        public event Action<int, int> OnCoinsChanged;
         
         [Header("Debugging")]
+        [HorizontalLine(color: EColor.Gray, height:1.5f)]
         [SerializeField] private bool logToConsole;
         
         [Header("Data")]
+        [HorizontalLine(color: EColor.Gray, height:1.5f)]
         [SerializeField] private string displayName;
         [SerializeField] private int playerNumber;
+        [InfoBox("Read Only. Do not modify these mid-game!", EInfoBoxType.Warning)]
+        [SerializeField] private int coins;
         [SerializeField] private int inventoryBallCapacity = 8;
         [SerializeField] private int inventoryEquipableCapacity = 16;
         
         [Space]
-        [InfoBox("Read Only. Do not modify this mid-game!", EInfoBoxType.Warning)]
         [SerializeField] public PlayerInventory inventory;
-        [InfoBox("Read Only. Do not modify this mid-game!", EInfoBoxType.Warning)]
         [SerializeField] public PlayerTeamLoadout teamLoadout;
         
         [Header("Style")]
+        [HorizontalLine(color: EColor.Gray, height:1.5f)]
         [SerializeField] private Color teamColor;
         [SerializeField] private List<Color> colorPalette;
         [SerializeField] private Material backgroundMaterial;
         
         [Header("References")]
+        [HorizontalLine(color: EColor.Gray, height:1.5f)]
         [SerializeField] private PlayerInputRelaySO inputRelay;
         
         private bool isConnected;
@@ -69,6 +74,7 @@ namespace Balltallion.Players
 
             inventory = new PlayerInventory(inventoryBallCapacity, inventoryEquipableCapacity);
             teamLoadout = new PlayerTeamLoadout();
+            SetCoins(0);
             
             isConnected = true;
             isReady = false;
@@ -86,6 +92,7 @@ namespace Balltallion.Players
 
             inventory = null;
             teamLoadout = null;
+            SetCoins(0);
             
             isConnected = false;
             isReady = false;
@@ -104,6 +111,29 @@ namespace Balltallion.Players
         {
             Disconnect();
         }
+
+        public void AddCoins(int amount)
+        {
+            int oldCoins = coins;
+            coins += amount;
+            OnCoinsChanged?.Invoke(oldCoins, coins);
+        }
+
+        public void RemoveCoins(int amount)
+        {
+            int oldCoins = coins;
+            coins = Mathf.Max(0, coins - amount);
+            OnCoinsChanged?.Invoke(oldCoins, coins);
+        }
+
+        public void SetCoins(int newCoins)
+        {
+            int oldCoins = coins;
+            coins = newCoins;
+            OnCoinsChanged?.Invoke(oldCoins, coins);
+        }
+        
+        public int GetCoins() => coins;
         
         public PlayerInputRelaySO GetInputRelay() => inputRelay;
         public int GetPlayerID() => playerNumber;

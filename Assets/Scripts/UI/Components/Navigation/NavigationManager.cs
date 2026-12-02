@@ -71,7 +71,7 @@ namespace Balltallion.UI.Components.Navigation
             if (navigationMode == NavigationModes.Single)
             {
                 inputModule.enabled = true;
-                defaultSelectable.Select();
+                defaultSelectable?.Select();
             }
             else if (navigationMode == NavigationModes.TurnBased)
             {
