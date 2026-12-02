@@ -15,8 +15,8 @@ namespace Balltallion.UI.Shop
 
         [Header("References")]
         [SerializeField] private NavigationManager navigationManager;
-
-        private void Awake()
+        
+        private void Start()
         {
             player1.SetReady(false);
             player1.SetCoins(shopData.firstPlayerCoins);
