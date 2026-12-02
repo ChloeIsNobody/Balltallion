@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4193208599116333752}
   - component: {fileID: 5439346812685959159}
   - component: {fileID: 4964626168584084372}
+  - component: {fileID: 9174431443117471304}
   m_Layer: 5
   m_Name: CoinIcon
   m_TagString: Untagged
@@ -36,8 +37,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 32.8, y: -36.55}
-  m_SizeDelta: {x: 65.6, y: 0}
+  m_AnchoredPosition: {x: 28.7, y: -36.55}
+  m_SizeDelta: {x: 57.4, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5994411639394111563
 CanvasRenderer:
@@ -92,7 +93,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 65.6
+  m_PreferredWidth: 57.4
   m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
@@ -113,6 +114,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
   m_AspectMode: 1
   m_AspectRatio: 1
+--- !u!114 &9174431443117471304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058942079581774423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1524619836327685218
 GameObject:
   m_ObjectHideFlags: 0

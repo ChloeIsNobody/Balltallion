@@ -12,6 +12,7 @@ namespace Balltallion.UI.Shop
         
         public int GetPrice() => price;
         public abstract ShopRarities GetRarity();
+        public abstract Sprite GetIcon();
     }
 
     [Serializable]
@@ -19,7 +20,7 @@ namespace Balltallion.UI.Shop
     {
         [SerializeField] private BallDataSO data;
         
-        public Sprite GetIcon() => data.ballSprite;
+        public override Sprite GetIcon() => data.ballSprite;
         public BallDataSO GetBallData() => data;
         public override ShopRarities GetRarity() => ShopRarities.None;
     }
@@ -30,7 +31,7 @@ namespace Balltallion.UI.Shop
         [SerializeField] private ShopRarities rarity;
         [SerializeField] private EquipableDataSO data;
         
-        public Sprite GetIcon() => data.icon;
+        public override Sprite GetIcon() => data.icon;
         public EquipableDataSO GetEquipableData() => data;
         public override ShopRarities GetRarity() => rarity;
     }

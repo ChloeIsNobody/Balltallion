@@ -36,9 +36,9 @@ namespace Balltallion.UI.Shop
             CountEquipableRarities();
         }
 
-        private BallShopEntry GetRandomBallEntry() => ballEntries[Random.Range(0, ballEntries.Count)];
+        public BallShopEntry GetRandomBallEntry() => ballEntries[Random.Range(0, ballEntries.Count)];
         
-        private EquipableShopEntry GetRandomEquipableEntry()
+        public EquipableShopEntry GetRandomEquipableEntry()
         {
             ShopRarities rarity = GetRandomRarity();
             List<EquipableShopEntry> matches = equipableEntries.FindAll(entry => entry.GetRarity() == rarity);
