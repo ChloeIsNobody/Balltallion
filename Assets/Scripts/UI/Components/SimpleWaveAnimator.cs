@@ -1,11 +1,16 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using NaughtyAttributes;
+using UnityEngine;
 
 namespace Balltallion.UI.Components
 {
     public class SimpleWaveAnimator : MonoBehaviour
     {
         [SerializeField] private float frequency = 1.0f;
-        [SerializeField] private float timeOffset = 0.0f;
+        [SerializeField] private bool positionBasedOffset;
+        [SerializeField, HideIf("HasPositionBasedOffset")] private float timeOffset = 0.0f;
+        [SerializeField, ShowIf("HasPositionBasedOffset")] private float xOffsetFactor;
+        [SerializeField, ShowIf("HasPositionBasedOffset")] private float yOffsetFactor;
 
         [Header("Position")]
         [SerializeField] private Vector3 positionOffset;
@@ -19,23 +24,42 @@ namespace Balltallion.UI.Components
         [SerializeField] private Vector3 scaleOffset;
         [SerializeField] private float scaleTimeOffset;
 
-        private Vector3 initialPosition;
-        private float initialRotation;
-        private Vector3 initialScale;
+        private Vector3 originalPosition;
+        private float originalRotation;
+        private Vector3 originalScale;
 
-        private void Awake()
+        private float timeOffsetReal;
+
+        private void Start()
         {
-            initialPosition = transform.localPosition;
-            initialRotation = transform.localEulerAngles.z;
-            initialScale = transform.localScale;
+            originalPosition = transform.localPosition;
+            originalRotation = transform.localEulerAngles.z;
+            originalScale = transform.localScale;
+            StartCoroutine(DelayedStart());
+        }
+
+        private IEnumerator DelayedStart()
+        {
+            yield return null;
+            if (positionBasedOffset)
+            {
+                if (xOffsetFactor == 0.0f && yOffsetFactor == 0.0f) Debug.LogWarning("Wave Animator: xOffsetFactor and yOffsetFactor cannot both be 0.0f");
+                timeOffsetReal = transform.position.x / xOffsetFactor + transform.position.y / yOffsetFactor;
+            }
+            else
+            {
+                timeOffsetReal = timeOffset;
+            }
         }
 
         private void Update()
         {
-            transform.localPosition = initialPosition + positionOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.unscaledTime + timeOffset + positionTimeOffset));
-            float rotation = initialRotation + rotationOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.unscaledTime + timeOffset + rotationTimeOffset));
+            transform.localPosition = originalPosition + positionOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.unscaledTime + timeOffsetReal + positionTimeOffset));
+            float rotation = originalRotation + rotationOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.unscaledTime + timeOffsetReal + rotationTimeOffset));
             transform.localRotation = Quaternion.Euler(0.0f, 0.0f, rotation);
-            transform.localScale = initialScale + scaleOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.unscaledTime + timeOffset + scaleTimeOffset));
+            transform.localScale = originalScale + scaleOffset * Mathf.Sin(Mathf.Deg2Rad * 360.0f * (frequency * Time.unscaledTime + timeOffsetReal + scaleTimeOffset));
         }
+        
+        private bool HasPositionBasedOffset() => positionBasedOffset;
     }
 }

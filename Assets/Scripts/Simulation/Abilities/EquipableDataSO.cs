@@ -14,7 +14,7 @@ namespace Balltallion.Simulation.Abilities
         [Header("Display Info")]
         [HorizontalLine(color: EColor.Gray, height:1.5f)]
         [SerializeField] public string displayName = "Equipable";
-        [SerializeField, TextArea(1, 5)] private string tooltipDescription = "TOOLTIP DESCRIPTION.";
+        [SerializeField, TextArea(2, 5)] public string tooltipDescription = "TOOLTIP DESCRIPTION.";
         [SerializeField, ShowAssetPreview, ScriptableObjectIcon] public Sprite icon;
         
         [Header("Data")]

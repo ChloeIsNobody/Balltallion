@@ -1,5 +1,6 @@
 ﻿using Balltallion.Players;
 using Balltallion.Simulation.Abilities;
+using Balltallion.UI.Components.Navigation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +22,7 @@ namespace Balltallion.UI.Drafting
         [SerializeField] private Button button;
         [SerializeField] private GameObject equippedVisual;
         [SerializeField] private TextMeshProUGUI draftIndexLabel;
+        [SerializeField] private TooltipHaver tooltipHaver;
         
         private int inventoryIdx;
         private int draftIdx = -1;
@@ -80,6 +82,9 @@ namespace Balltallion.UI.Drafting
             this.equipableData = equipableData;
             icon.sprite = equipableData?.icon;
             icon.enabled = equipableData != null;
+            tooltipHaver.SetTitle(equipableData?.displayName ?? "");
+            tooltipHaver.SetDescription(equipableData?.tooltipDescription ?? "");
+            tooltipHaver.enabled = equipableData != null;
         }
         
         private void UpdateState()

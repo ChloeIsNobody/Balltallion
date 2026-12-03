@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Balltallion.UI.Drafting
+namespace Balltallion.UI.Components
 {
     public class LockInTimer : MonoBehaviour
     {
@@ -20,6 +20,7 @@ namespace Balltallion.UI.Drafting
         [SerializeField] private Image backgroundImage;
         [SerializeField] private Image progressBarImage;
         [SerializeField] private TextMeshProUGUI timerText;
+        [SerializeField] private Outline outline;
         
         private LocalPlayerSO targetPlayer;
 
@@ -42,6 +43,7 @@ namespace Balltallion.UI.Drafting
         {
             targetPlayer = newTargetPlayer;
             backgroundImage.color = targetPlayer.GetColorFromPalette(backgroundPaletteIdx);
+            outline.effectColor = targetPlayer.GetColorFromPalette(backgroundPaletteIdx);
             progressBarImage.color = targetPlayer.GetColorFromPalette(progressBarPaletteIdx);
             timeRemaining = timerDuration;
             isTimerPaused = false;

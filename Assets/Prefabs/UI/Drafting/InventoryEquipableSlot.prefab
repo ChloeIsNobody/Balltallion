@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8135947621419662720}
   - component: {fileID: 2506440599598892641}
   - component: {fileID: 9206471234452716559}
+  - component: {fileID: 7676190636575757752}
   m_Layer: 5
   m_Name: InventoryEquipableSlot
   m_TagString: Untagged
@@ -65,6 +66,7 @@ MonoBehaviour:
   button: {fileID: 2506440599598892641}
   equippedVisual: {fileID: 5832060766707500133}
   draftIndexLabel: {fileID: 8599692222906005651}
+  tooltipHaver: {fileID: 7676190636575757752}
 --- !u!222 &2713039450533453712
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -159,6 +161,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23fdb604a3104ca5b8580adb088a6eec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.SelectOnHighlight
+--- !u!114 &7676190636575757752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073504761684008526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e74568fc1edc615428f9bfca8ecb4f44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Components.Navigation.TooltipHaver
+  title: 
+  description: 
 --- !u!1 &5832060766707500133
 GameObject:
   m_ObjectHideFlags: 0

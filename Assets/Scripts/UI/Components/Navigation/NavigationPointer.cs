@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -12,6 +13,11 @@ namespace Balltallion.UI.Components.Navigation
         [SerializeField] private float paddingX;
         [SerializeField] private float paddingY;
         [SerializeField] private float lerpSpeed = 1.0f;
+
+        [Header("Tooltip")]
+        [SerializeField] private GameObject tooltipObject;
+        [SerializeField] private TextMeshProUGUI tooltipTitle;
+        [SerializeField] private TextMeshProUGUI tooltipDescription;
         
         private RectTransform rectTransform;
         
@@ -68,6 +74,19 @@ namespace Balltallion.UI.Components.Navigation
             if (!oldSelectable) oldLerpState = targetLerpState;
             
             lerpVal = 0.0f;
+            UpdateTooltip();
+        }
+
+        private void UpdateTooltip()
+        {
+            TooltipHaver tooltipHaver = targetSelectable?.GetComponent<TooltipHaver>();
+            bool hasTooltip = tooltipHaver && tooltipHaver.enabled;
+            tooltipObject.SetActive(hasTooltip);
+            if (hasTooltip)
+            {
+                tooltipTitle.text = tooltipHaver.GetTitle();
+                tooltipDescription.text = tooltipHaver.GetDescription();
+            }
         }
 
         private void LerpPointer()
@@ -92,8 +111,8 @@ namespace Balltallion.UI.Components.Navigation
             };
             return currentLerpState;
         }
-        
-        private Vector2 GetSelectablePosition(Selectable a) =>a.GetComponent<RectTransform>().position;
+
+        private Vector2 GetSelectablePosition(Selectable a) => a.GetComponent<RectTransform>().GetWorldRect().center;    
         private Vector2 GetSelectableSize(Selectable a) => a.GetComponent<RectTransform>().rect.size + new Vector2(paddingX, paddingY);
         
         public void SetColor(Color newColor) => crosshairImage.color = newColor;

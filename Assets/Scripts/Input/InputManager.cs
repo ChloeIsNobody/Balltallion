@@ -13,6 +13,7 @@ namespace Balltallion.Input
     public class InputManager : MonoBehaviour
     {
         public event Action OnSetupCompleted;
+        public event Action OnPlayerReady;
         public static InputManager Instance { get; private set; }
         
         [SerializeField] private PlayerInput playerInputPrefab;
@@ -63,6 +64,7 @@ namespace Balltallion.Input
         {
             foreach (LocalPlayerSO localPlayer in localPlayers)
             {
+                UnsubscribeFromPlayerEvents(localPlayer);
                 localPlayer.Disconnect();
                 localPlayer.SetReady(false);
             }
@@ -129,9 +131,25 @@ namespace Balltallion.Input
             
             LocalPlayerSO localPlayer = localPlayers[openSlotIdx];
             localPlayer.Connect(newPlayerInput);
+            localPlayer.OnReadied += OnPlayerReadied;
             newPlayerInput.name = $"{localPlayer.GetDisplayName()} PlayerInput";
             
             StartCoroutine(ActivateAfterDelay(newPlayerInput));
+        }
+        
+        private void SubscribeToPlayerEvents(LocalPlayerSO localPlayer)
+        {
+            localPlayer.OnReadied += () => OnPlayerReady?.Invoke();
+        }
+        
+        private void OnPlayerReadied()
+        {
+            OnPlayerReady?.Invoke();
+        }
+        
+        private void UnsubscribeFromPlayerEvents(LocalPlayerSO localPlayer)
+        {
+            localPlayer.OnReadied -= OnPlayerReadied;
         }
 
         /*

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Balltallion.Simulation.Abilities;
 using Balltallion.Simulation.Teams;
+using Balltallion.UI.Shop;
 using NaughtyAttributes;
 using UnityEngine;
 
@@ -22,6 +23,19 @@ namespace Balltallion.Players
             this.equipableCapacity = equipableCapacity;
             balls = new List<BallDataSO>(ballCapacity);
             equipables = new List<EquipableDataSO>(equipableCapacity);
+        }
+
+        public void AddShopEntry(ShopEntry shopEntry)
+        {
+            switch (shopEntry)
+            {
+                case BallShopEntry ballShopEntry:
+                    AddBall(ballShopEntry.GetBallData());
+                    break;
+                case EquipableShopEntry equipableShopEntry:
+                    AddEquipable(equipableShopEntry.GetEquipableData());
+                    break;
+            }
         }
 
         public void AddBall(BallDataSO ball) => balls.Add(ball);

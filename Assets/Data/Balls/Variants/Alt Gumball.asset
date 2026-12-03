@@ -15,6 +15,13 @@ MonoBehaviour:
   displayName: Gumball Machine
   debugColor: {r: 0.7803922, g: 0.97647065, b: 1, a: 1}
   ballSprite: {fileID: 21300000, guid: d176cbdbf98347c4fa9da1da0ea4377c, type: 3}
+  tooltipDescription: 'Each Bounce > Drop 1 gumball
+
+    When Damaged > Drop 2 gumballs
+
+    On Death > Drop 7 gumballs
+
+    Active Ability: BUBBLEGUM SHIELD'
   weapon: {fileID: 0}
   activeAbilityPrefab: {fileID: 5383679034311467814, guid: 141f3124702b1fd4886bcb1488afd974, type: 3}
   innateAbilities:

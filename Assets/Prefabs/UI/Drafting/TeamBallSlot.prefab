@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 3543687078861055232}
   - component: {fileID: 1267182224389770813}
   - component: {fileID: 3649277035121797841}
+  - component: {fileID: 4600619846234867674}
   m_Layer: 5
   m_Name: Ball
   m_TagString: Untagged
@@ -180,6 +181,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
   m_AspectMode: 1
   m_AspectRatio: 1
+--- !u!114 &4600619846234867674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3126847812830148204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f60215b62a9b42d2803201b77bc0484c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.SimpleWaveAnimator
+  frequency: 0.21
+  positionBasedOffset: 1
+  timeOffset: 0
+  xOffsetFactor: 1500
+  yOffsetFactor: 1500
+  positionOffset: {x: 0, y: 0, z: 0}
+  positionTimeOffset: 0
+  rotationOffset: 2
+  rotationTimeOffset: 0.25
+  scaleOffset: {x: 0.05, y: -0.05, z: 0}
+  scaleTimeOffset: 0
 --- !u!1 &3649816384404812785
 GameObject:
   m_ObjectHideFlags: 0

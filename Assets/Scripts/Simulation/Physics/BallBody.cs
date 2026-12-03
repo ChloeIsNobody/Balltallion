@@ -136,12 +136,26 @@ namespace Balltallion.Simulation.Physics
 
             if (adjustVelocityPostCollision)
             {
-                float angleFromFloor = Vector2.Angle(contact.normal, Vector2.up);
-                if (angleFromFloor < 20.0f && rb.linearVelocity.y < globalPhysicsData.minVelocityYAfterFloorBounce)
+                if (rb.gravityScale > 0)
                 {
-                    float gravityMult = Mathf.Sqrt(Mathf.Max(0.5f, rb.gravityScale));
-                    rb.linearVelocityY = globalPhysicsData.minVelocityYAfterFloorBounce * gravityMult * bounciness;
+                    float angleFromCeiling = Vector2.Angle(contact.normal, Vector2.up);
+                    if (angleFromCeiling < 20.0f && rb.linearVelocity.y < globalPhysicsData.minVelocityYAfterFloorBounce)
+                    {
+                        float gravityMult = Mathf.Sqrt(Mathf.Max(0.5f, rb.gravityScale));
+                        rb.linearVelocityY = globalPhysicsData.minVelocityYAfterFloorBounce * gravityMult * bounciness;
+                    }
                 }
+
+                if (rb.gravityScale < 0)
+                {
+                    float angleFromCeiling = Vector2.Angle(contact.normal, Vector2.down);
+                    if (angleFromCeiling < 20.0f && -rb.linearVelocity.y < globalPhysicsData.minVelocityYAfterFloorBounce)
+                    {
+                        float gravityMult = Mathf.Sqrt(Mathf.Max(0.5f, -rb.gravityScale));
+                        rb.linearVelocityY = -globalPhysicsData.minVelocityYAfterFloorBounce * gravityMult * bounciness;
+                    }
+                }
+                
             }
         }
 
