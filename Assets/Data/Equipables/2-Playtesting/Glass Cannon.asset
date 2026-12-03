@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
   designerNotes: Glass Cannon Equipable
   displayName: Glass Cannon
-  tooltipDescription: Increases damage by 100% but cuts health in half
+  tooltipDescription: '+100% Attack Power
+
+    0.5x Health'
   icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
   abilities:
   - {fileID: 11400000, guid: 84287745a205a6840affd3c709c0129a, type: 2}
