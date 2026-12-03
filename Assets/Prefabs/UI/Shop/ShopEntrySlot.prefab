@@ -297,6 +297,7 @@ GameObject:
   - component: {fileID: 1377912235371088899}
   - component: {fileID: 3101818900298467279}
   - component: {fileID: 3991419476753380607}
+  - component: {fileID: 1205258989015990994}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -433,6 +434,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23fdb604a3104ca5b8580adb088a6eec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Components.Navigation.SelectOnHighlight
+--- !u!114 &1205258989015990994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2254235556784585820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e74568fc1edc615428f9bfca8ecb4f44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Components.Navigation.TooltipHaver
+  title: 
+  description: 
 --- !u!1 &5070719034296655284
 GameObject:
   m_ObjectHideFlags: 0
@@ -716,6 +731,7 @@ MonoBehaviour:
   priceTag: {fileID: 8163813321561280275}
   priceLabel: {fileID: 7162855579762392718}
   button: {fileID: 3101818900298467279}
+  tooltipHaver: {fileID: 1205258989015990994}
 --- !u!222 &1975061865984715142
 CanvasRenderer:
   m_ObjectHideFlags: 0

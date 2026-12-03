@@ -21,6 +21,7 @@ namespace Balltallion.UI.Shop
         [SerializeField] private GameObject priceTag;
         [SerializeField] private TextMeshProUGUI priceLabel;
         [SerializeField] private Button button;
+        [SerializeField] private TooltipHaver tooltipHaver;
 
         private ShopDataSO shopData;
         private ShopEntry shopEntry;
@@ -73,7 +74,7 @@ namespace Balltallion.UI.Shop
                     LoadShopEntry(shopData.GetRandomEquipableEntry());
                     break;
             }
-
+            
             numStocks++;
         }
 
@@ -89,6 +90,14 @@ namespace Balltallion.UI.Shop
             iconImage.enabled = shopEntry != null;
             priceLabel.text = shopEntry?.GetPrice().ToString();
             priceTag.SetActive(shopEntry != null);
+            UpdateTooltip();
+        }
+
+        private void UpdateTooltip()
+        {
+            tooltipHaver.SetTitle(shopEntry?.GetName() ?? "");
+            tooltipHaver.SetDescription(shopEntry?.GetDescription() ?? "");
+            tooltipHaver.enabled = shopEntry != null;
         }
     }
 }

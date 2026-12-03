@@ -35,6 +35,7 @@ namespace Balltallion.UI.Shop
         [SerializeField] private Animator prizeAnimator;
         [SerializeField] private Image prizeItemImage;
         [SerializeField] private Image prizeCapsuleImage;
+        [SerializeField] private TooltipHaver tooltipHaver;
         
         private ShopDataSO shopData;
         private int capsulesRemaining;
@@ -178,6 +179,15 @@ namespace Balltallion.UI.Shop
             gachaponImage.color = isOutOfOrder ? new Color(0.8f, 0.8f, 0.8f, 1.0f) : Color.white;
             statsPanel.SetActive(!isOutOfOrder);
             priceLabel.text = price.ToString();
+            
+            UpdateTooltip();
+        }
+        
+        private void UpdateTooltip()
+        {
+            tooltipHaver.enabled = !IsOutOfOrder() && legendaryPrize != null;
+            tooltipHaver.SetTitle(legendaryPrize?.GetName() ?? "");
+            tooltipHaver.SetDescription(legendaryPrize?.GetDescription() ?? "");
         }
 
         private bool IsOutOfOrder() => capsulesRemaining <= 0 || legendaryPrizesRemaining <= 0;

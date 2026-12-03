@@ -17,6 +17,7 @@ namespace Balltallion.Simulation.Teams
         [SerializeField] public string displayName = "Ball";
         [SerializeField] public Color debugColor = Color.white;
         [SerializeField, ShowAssetPreview, ScriptableObjectIcon] public Sprite ballSprite;
+        [SerializeField, TextArea(2, 5)] public string tooltipDescription = "TOOLTIP DESCRIPTION.";
         
         [Header("Loadout")]
         [HorizontalLine(color: EColor.Gray, height:1.5f)]

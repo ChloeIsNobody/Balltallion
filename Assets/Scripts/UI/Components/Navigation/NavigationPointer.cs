@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -12,6 +13,11 @@ namespace Balltallion.UI.Components.Navigation
         [SerializeField] private float paddingX;
         [SerializeField] private float paddingY;
         [SerializeField] private float lerpSpeed = 1.0f;
+
+        [Header("Tooltip")]
+        [SerializeField] private GameObject tooltipObject;
+        [SerializeField] private TextMeshProUGUI tooltipTitle;
+        [SerializeField] private TextMeshProUGUI tooltipDescription;
         
         private RectTransform rectTransform;
         
@@ -68,6 +74,19 @@ namespace Balltallion.UI.Components.Navigation
             if (!oldSelectable) oldLerpState = targetLerpState;
             
             lerpVal = 0.0f;
+            UpdateTooltip();
+        }
+
+        private void UpdateTooltip()
+        {
+            TooltipHaver tooltipHaver = targetSelectable?.GetComponent<TooltipHaver>();
+            bool hasTooltip = tooltipHaver;
+            tooltipObject.SetActive(hasTooltip);
+            if (tooltipHaver && tooltipHaver.enabled)
+            {
+                tooltipTitle.text = tooltipHaver.GetTitle();
+                tooltipDescription.text = tooltipHaver.GetDescription();
+            }
         }
 
         private void LerpPointer()

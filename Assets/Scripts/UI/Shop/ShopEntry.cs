@@ -13,6 +13,7 @@ namespace Balltallion.UI.Shop
         public int GetPrice() => price;
         public abstract ShopRarities GetRarity();
         public abstract string GetName();
+        public abstract string GetDescription();
         public abstract Sprite GetIcon();
     }
 
@@ -24,6 +25,8 @@ namespace Balltallion.UI.Shop
         public override Sprite GetIcon() => data.ballSprite;
         public BallDataSO GetBallData() => data;
         public override string GetName() => data.displayName;
+        public override string GetDescription() => data.tooltipDescription;
+
         public override ShopRarities GetRarity() => ShopRarities.None;
     }
     
@@ -36,6 +39,8 @@ namespace Balltallion.UI.Shop
         public override Sprite GetIcon() => data.icon;
         public EquipableDataSO GetEquipableData() => data;
         public override string GetName() => data.displayName;
+        public override string GetDescription() => data.tooltipDescription;
+
         public override ShopRarities GetRarity() => rarity;
     }
 
