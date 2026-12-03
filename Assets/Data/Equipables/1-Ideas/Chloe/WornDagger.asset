@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WornDagger
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
   designerNotes: undertale
-  displayName: Equipable
+  displayName: Worn Dagger
   tooltipDescription: TOOLTIP DESCRIPTION.
   icon: {fileID: 21300000, guid: 6d7553f535d22ca3fb2ac95e9c984fb4, type: 3}
   abilities:

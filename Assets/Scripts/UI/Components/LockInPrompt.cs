@@ -1,11 +1,9 @@
 ﻿using System;
 using Balltallion.Players;
-using Balltallion.UI.Components;
-using Balltallion.UI.Components.Navigation;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Balltallion.UI.Drafting
+namespace Balltallion.UI.Components
 {
     public class LockInPrompt : MonoBehaviour
     {

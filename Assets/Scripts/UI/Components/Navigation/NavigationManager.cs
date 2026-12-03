@@ -71,7 +71,7 @@ namespace Balltallion.UI.Components.Navigation
             if (navigationMode == NavigationModes.Single)
             {
                 inputModule.enabled = true;
-                defaultSelectable.Select();
+                defaultSelectable?.Select();
             }
             else if (navigationMode == NavigationModes.TurnBased)
             {
@@ -138,8 +138,10 @@ namespace Balltallion.UI.Components.Navigation
         
         public void EndPlayerTurn()
         {
-            SetPlayerTurn(currentPlayer == navData1.player ? navData2.player : navData1.player);
+            SetPlayerTurn(GetNextPlayer());
         }
+        
+        public LocalPlayerSO GetNextPlayer() => currentPlayer == navData1.player ? navData2.player : navData1.player;
 
         public void SetPlayerTurn(LocalPlayerSO player)
         {

@@ -1,4 +1,5 @@
 ﻿using Balltallion.Players;
+using Balltallion.UI.Components;
 using Balltallion.UI.Components.Navigation;
 using NaughtyAttributes;
 using TMPro;
@@ -36,14 +37,12 @@ namespace Balltallion.UI.Drafting
             player1.SetReady(false);
             player1.teamLoadout.ResetSelection();
             playerInventoryUI1.BindToPlayer(player1);
-            Selectable defaultSelection = playerInventoryUI1.GetFirstBallSlot();
-            navigationManager.SetDefaultSelectionForPlayer(player1, defaultSelection);
+            navigationManager.SetDefaultSelectionForPlayer(player1, playerInventoryUI1.GetFirstBallSlot());
             
             player2.SetReady(false);
             player2.teamLoadout.ResetSelection();
             playerInventoryUI2.BindToPlayer(player2);
-            defaultSelection = playerInventoryUI2.GetFirstBallSlot();
-            navigationManager.SetDefaultSelectionForPlayer(player2, defaultSelection);
+            navigationManager.SetDefaultSelectionForPlayer(player2, playerInventoryUI2.GetFirstBallSlot());
         }
 
         private void OnEnable()

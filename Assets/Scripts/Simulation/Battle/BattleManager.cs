@@ -59,20 +59,23 @@ namespace Balltallion.Simulation.Battle
 
             while (true)
             {
-                if (!currentPlayerBall && playerTeamLoadout1.GetSelectedLoadout() != null)
+                bool player1HasBall = playerTeamLoadout1.GetSelectedLoadout().GetBallData();
+                bool player2HasBall = playerTeamLoadout2.GetSelectedLoadout().GetBallData();
+                
+                if (!currentPlayerBall && player1HasBall)
                 {
                     currentPlayerBall = ballSpawner.InstantiateBall(playerTeamLoadout1.GetSelectedLoadout(), player1.GetInputRelay(), TeamNames.Player);
                     playerTeamLoadout1.SelectNextLoadout();
                 }
 
-                if (!currentOppBall && playerTeamLoadout1.GetSelectedLoadout() != null)
+                if (!currentOppBall && player2HasBall)
                 {
                     currentOppBall = ballSpawner.InstantiateBall(playerTeamLoadout2.GetSelectedLoadout(), player2.GetInputRelay(), TeamNames.Opp);
                     playerTeamLoadout2.SelectNextLoadout();
                 }
 
-                if (!currentPlayerBall && playerTeamLoadout1.GetSelectedLoadout() == null) { winner = TeamNames.Opp; break; }
-                if (!currentOppBall && playerTeamLoadout2.GetSelectedLoadout() == null) { winner = TeamNames.Player; break; }
+                if (!currentPlayerBall && !player1HasBall) { winner = TeamNames.Opp; break; }
+                if (!currentOppBall && !player2HasBall) { winner = TeamNames.Player; break; }
 
                 yield return null;
             }
