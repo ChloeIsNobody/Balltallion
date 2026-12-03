@@ -29,6 +29,9 @@ namespace Balltallion.UI.Drafting
         [SerializeField] private Image player2PanelFade;
         [SerializeField] private TextMeshProUGUI player1ReadyText;
         [SerializeField] private TextMeshProUGUI player2ReadyText;
+        
+        [Header("Audio")]
+        [SerializeField] private AudioSource draftingBgmSource;
 
         private BallLoadout currentBallLoadout;
         
@@ -43,6 +46,8 @@ namespace Balltallion.UI.Drafting
             player2.teamLoadout.ResetSelection();
             playerInventoryUI2.BindToPlayer(player2);
             navigationManager.SetDefaultSelectionForPlayer(player2, playerInventoryUI2.GetFirstBallSlot());
+            
+            draftingBgmSource.Play();
         }
 
         private void OnEnable()
