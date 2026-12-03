@@ -23,7 +23,7 @@ MonoBehaviour:
       type: {class: OnHealthThreshold, ns: Balltallion.Simulation.Abilities.Triggers, asm: Assembly-CSharp}
       data:
         comparisonType: 0
-        percentValue: 25
+        percentValue: 15
         triggersOnce: 1
     - rid: 7006836934262128675
       type: {class: HealTarget, ns: Balltallion.Simulation.Abilities.Effects, asm: Assembly-CSharp}

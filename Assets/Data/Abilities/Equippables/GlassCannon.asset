@@ -27,12 +27,9 @@ MonoBehaviour:
       data:
         modifierLabel: Glass Cannon
         statModifiers:
-        - stat: 3
+        - stat: 4
           operation: 1
           value: 100
         - stat: 10
           operation: 1
           value: -50
-        - stat: 6
-          operation: 1
-          value: 100

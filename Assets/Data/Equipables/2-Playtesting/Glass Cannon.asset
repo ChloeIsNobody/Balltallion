@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 984678c4a49b4595bf3b888d43e0ef44, type: 3}
-  m_Name: IV Drip
+  m_Name: Glass Cannon
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
-  designerNotes: IV Drip Equipable
-  displayName: IV Drip
-  tooltipDescription: Heals 2 health every second
+  designerNotes: Glass Cannon Equipable
+  displayName: Glass Cannon
+  tooltipDescription: Increases damage by 100% but cuts health in half
   icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
   abilities:
-  - {fileID: 11400000, guid: 7d310dcdc4f1adf47baf877d27e267e7, type: 2}
+  - {fileID: 11400000, guid: 84287745a205a6840affd3c709c0129a, type: 2}

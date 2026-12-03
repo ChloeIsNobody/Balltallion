@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 984678c4a49b4595bf3b888d43e0ef44, type: 3}
-  m_Name: Glass Cannon
+  m_Name: Medkit
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
-  designerNotes: Glass Cannon Equipable
-  displayName: Cleaver
-  tooltipDescription: Increases damage by 100% but cuts health in half
+  designerNotes: Medkit equipable
+  displayName: Medkit
+  tooltipDescription: When you fall to 15% health, heal 15 health
   icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
   abilities:
-  - {fileID: 11400000, guid: 84287745a205a6840affd3c709c0129a, type: 2}
+  - {fileID: 11400000, guid: 43bd8df5c168c464381e90232a3e578f, type: 2}

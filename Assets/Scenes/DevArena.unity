@@ -163,9 +163,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2915656cdccd46e2933175f35ec3d435, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.DebugTools.DebugBattleManager
-  playerBall: {fileID: 11400000, guid: 275044196b37e77498f1abb202e0612f, type: 2}
+  playerBall: {fileID: 11400000, guid: 2c9c25aaf7416b442a1254b4ca8912b0, type: 2}
   playerEquipables:
-  - {fileID: 11400000, guid: 1824bf7a347b84c4990351051766f977, type: 2}
+  - {fileID: 11400000, guid: 1c21ed6998830794f8a17eeb7707f1fa, type: 2}
   enemyBall: {fileID: 11400000, guid: 131d1d28007976146a1896b198dca18e, type: 2}
   enemyEquipables:
   - {fileID: 11400000, guid: 9ea39494ab519b041bd5b8df4ae9f3b0, type: 2}

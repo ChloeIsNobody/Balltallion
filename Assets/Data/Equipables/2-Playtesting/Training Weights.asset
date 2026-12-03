@@ -12,9 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 984678c4a49b4595bf3b888d43e0ef44, type: 3}
   m_Name: Training Weights
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
-  designerNotes: Training Weights equipable
+  designerNotes: 'Training Weights equipable
+
+
+    Use flat additive for vulnerability and weakness'
   displayName: Training Weights
-  tooltipDescription: Start with a 20% reduction to damage, speed, and defense for 10 seconds. Every 15 seconds gain a 15% increase to damage, speed and defense.
+  tooltipDescription: 'For the first 15 seconds of battle, you are 20% weaker
+
+    Afterwards, you are 40% stronger and 20% bigger'
   icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
   abilities:
   - {fileID: 11400000, guid: 5c163120158fc5a4e8b99066f4089527, type: 2}

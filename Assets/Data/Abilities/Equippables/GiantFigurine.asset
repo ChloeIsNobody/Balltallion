@@ -30,7 +30,7 @@ MonoBehaviour:
         - stat: 12
           operation: 1
           value: 10
-        - stat: 3
+        - stat: 4
           operation: 1
           value: 10
     - rid: 7006836934262128651

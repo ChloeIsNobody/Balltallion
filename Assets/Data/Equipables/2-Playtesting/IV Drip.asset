@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 984678c4a49b4595bf3b888d43e0ef44, type: 3}
-  m_Name: Turtle
+  m_Name: IV Drip
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
-  designerNotes: Turtle equipable
-  displayName: Turtle
-  tooltipDescription: Increases toughness by 50% but decreases move speed and attack speed by 20%
+  designerNotes: IV Drip Equipable
+  displayName: IV Drip
+  tooltipDescription: Heals 1 health every second
   icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
   abilities:
-  - {fileID: 11400000, guid: dfe9976a0111a17439ae2a44a7578808, type: 2}
+  - {fileID: 11400000, guid: 7d310dcdc4f1adf47baf877d27e267e7, type: 2}

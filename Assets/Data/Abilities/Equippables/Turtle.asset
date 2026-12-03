@@ -29,7 +29,7 @@ MonoBehaviour:
         statModifiers:
         - stat: 14
           operation: 1
-          value: 50
+          value: 25
         - stat: 11
           operation: 1
           value: -20
@@ -38,4 +38,4 @@ MonoBehaviour:
           value: -20
         - stat: 2
           operation: 1
-          value: -20
+          value: 20

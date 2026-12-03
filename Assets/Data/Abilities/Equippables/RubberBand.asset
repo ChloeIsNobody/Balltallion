@@ -15,11 +15,11 @@ MonoBehaviour:
   trigger:
     rid: 7006836934262128669
   effects:
-  - rid: 2536140518155354264
+  - rid: 3929720611350249587
   references:
     version: 2
     RefIds:
-    - rid: 2536140518155354264
+    - rid: 3929720611350249587
       type: {class: ModifyStats, ns: Balltallion.Simulation.Abilities.Effects, asm: Assembly-CSharp}
       data:
         modifierLabel: Rubber Band

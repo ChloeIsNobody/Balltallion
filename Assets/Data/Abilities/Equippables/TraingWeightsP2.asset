@@ -28,21 +28,15 @@ MonoBehaviour:
       data:
         modifierLabel: TrainingWeightsP2
         statModifiers:
-        - stat: 3
-          operation: 1
-          value: 15
         - stat: 11
           operation: 1
-          value: 15
+          value: 40
         - stat: 14
           operation: 1
-          value: 15
-        - stat: 1
-          operation: 1
-          value: 15
+          value: 40
         - stat: 4
           operation: 1
-          value: 15
-        - stat: 6
+          value: 40
+        - stat: 12
           operation: 1
-          value: 15
+          value: 20
