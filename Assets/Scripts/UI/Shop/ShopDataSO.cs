@@ -36,6 +36,8 @@ namespace Balltallion.UI.Shop
         [SerializeField] public int legendaryPrizeCount;
         [SerializeField] public int ballPrizes;
         [SerializeField] public int commonEquipablePrizes;
+        [SerializeField] public int gachaponStartPrice;
+        [SerializeField] public int gachaponPriceIncrease;
         
         private void OnValidate()
         {

@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using Balltallion.Players;
+using Balltallion.UI.Components.Navigation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,11 +15,13 @@ namespace Balltallion.UI.Shop
         
         [Header("References")]
         [SerializeField] private Button button;
-        [SerializeField] private TextMeshProUGUI gachaponLabel;
+        [SerializeField] private TextMeshProUGUI prizesLabel;
         [SerializeField] private TextMeshProUGUI priceLabel;
+        [SerializeField] private TextMeshProUGUI capsulesLabel;
+        [SerializeField] private TextMeshProUGUI outOfOrderLabel;
+        [SerializeField] private TextMeshProUGUI percentageLabel;
         [SerializeField] private Image legendaryPrizeIcon;
         [SerializeField] private Image gachaponImage;
-        [SerializeField] private TextMeshProUGUI outOfOrderLabel;
         [SerializeField] private GameObject statsPanel;
         
         private ShopDataSO shopData;
@@ -27,6 +31,7 @@ namespace Balltallion.UI.Shop
         private int equipablePrizesRemaining;
         
         private ShopEntry legendaryPrize;
+        private int price;
 
         private enum RewardTypes
         {
@@ -44,12 +49,13 @@ namespace Balltallion.UI.Shop
             ballPrizesRemaining = shopData.ballPrizes;
             equipablePrizesRemaining = shopData.commonEquipablePrizes;
             legendaryPrize = shopData.GetEquipableEntryOfRarity(ShopRarities.Legendary);
+            price = shopData.gachaponStartPrice;
             UpdateGachaponUI();
         }
 
         private void OnEnable()
         {
-            button.onClick.AddListener(UseGachapon);
+            button.onClick.AddListener(TryUseGachapon);
         }
 
         private void OnDisable()
@@ -57,12 +63,19 @@ namespace Balltallion.UI.Shop
             button.onClick.RemoveAllListeners();
         }
 
-        private void UseGachapon()
+        private void TryUseGachapon()
         {
             ShopEntry prize = GetCapsule();
-            Debug.Log($"You got a {prize?.GetName() ?? "NOTHING :("}!");
-            UpdateGachaponUI();
-            OnUsed?.Invoke();
+            LocalPlayerSO currentPlayer = NavigationManager.Instance.GetCurrentPlayer();
+            bool canAfford = currentPlayer.GetCoins() >= price;
+            if (canAfford)
+            {
+                Debug.Log($"You got a {prize?.GetName() ?? "NOTHING :("}!");
+                currentPlayer.RemoveCoins(price);
+                price += shopData.gachaponPriceIncrease;
+                UpdateGachaponUI();
+                OnUsed?.Invoke();
+            }
         }
         
         public ShopEntry GetCapsule()
@@ -119,17 +132,22 @@ namespace Balltallion.UI.Shop
 
         private void UpdateGachaponUI()
         {
-            gachaponLabel.text = $"Capsules: {capsulesRemaining}" +
-                                 $"\nBall Prizes: {ballPrizesRemaining}" +
-                                 $"\nCommon Prizes: {equipablePrizesRemaining}";
+            prizesLabel.text = $"Ball Prizes: {ballPrizesRemaining}" +
+                               $"\nCommon Prizes: {equipablePrizesRemaining}";
             legendaryPrizeIcon.enabled = legendaryPrizesRemaining > 0;
             legendaryPrizeIcon.sprite = legendaryPrize.GetIcon();
+
+            capsulesLabel.text = capsulesRemaining.ToString();
+            percentageLabel.text = $"{Mathf.CeilToInt(100 * (float)1 / capsulesRemaining)}%";
             
             bool isOutOfOrder = IsOutOfOrder();
+            percentageLabel.enabled = !isOutOfOrder;
+            capsulesLabel.enabled = !isOutOfOrder;
             button.interactable = !isOutOfOrder;
             outOfOrderLabel.enabled = isOutOfOrder;
             gachaponImage.color = isOutOfOrder ? new Color(0.8f, 0.8f, 0.8f, 1.0f) : Color.white;
             statsPanel.SetActive(!isOutOfOrder);
+            priceLabel.text = price.ToString();
         }
 
         private bool IsOutOfOrder() => capsulesRemaining <= 0 || legendaryPrizesRemaining <= 0;
