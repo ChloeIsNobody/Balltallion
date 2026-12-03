@@ -29,4 +29,4 @@ MonoBehaviour:
       type: {class: HealTarget, ns: Balltallion.Simulation.Abilities.Effects, asm: Assembly-CSharp}
       data:
         target: 0
-        healing: 15
+        healing: 25

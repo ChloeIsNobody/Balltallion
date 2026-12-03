@@ -23,7 +23,7 @@ MonoBehaviour:
       type: {class: DamageTarget, ns: Balltallion.Simulation.Abilities.Effects, asm: Assembly-CSharp}
       data:
         target: 1
-        damage: 30
+        damage: 40
     - rid: 7006836934262128671
       type: {class: OnDeath, ns: Balltallion.Simulation.Abilities.Triggers, asm: Assembly-CSharp}
       data: 

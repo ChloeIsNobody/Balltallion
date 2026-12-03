@@ -28,5 +28,5 @@ MonoBehaviour:
         modifierLabel: ReduceHP
         statModifiers:
         - stat: 10
-          operation: 1
-          value: -25
+          operation: 2
+          value: 0.75
