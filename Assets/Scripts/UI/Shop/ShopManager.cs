@@ -4,6 +4,7 @@ using Balltallion.UI.Components.Navigation;
 using NaughtyAttributes;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -27,15 +28,19 @@ namespace Balltallion.UI.Shop
         [SerializeField] private LockInPrompt lockInPrompt;
         [SerializeField] private TextMeshProUGUI player1ReadyLabel;
         [SerializeField] private TextMeshProUGUI player2ReadyLabel;
+        
+        [Header("Audio")]
+        [SerializeField] private AudioSource shopBgmSource;
 
         private Selectable defaultSelection;
-
         private void Awake()
         {
             GenerateItemSlots();
             gachaponMachine.Initialize(shopData);
             navigationManager.SetDefaultSelectionForPlayer(player1, defaultSelection);
             navigationManager.SetDefaultSelectionForPlayer(player2, defaultSelection);
+            
+            shopBgmSource.Play();
         }
         
         private void Start()
