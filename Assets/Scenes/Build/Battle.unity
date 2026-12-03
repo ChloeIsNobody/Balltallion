@@ -2154,6 +2154,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BattleAudio
       objectReference: {fileID: 0}
+    - target: {fileID: 8722922588348880145, guid: fd67152069b3246a78a79e36987807e3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
