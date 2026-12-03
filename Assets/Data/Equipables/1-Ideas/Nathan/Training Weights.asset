@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 984678c4a49b4595bf3b888d43e0ef44, type: 3}
+  m_Name: Training Weights
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
+  designerNotes: Training Weights equipable
+  displayName: Training Weights
+  tooltipDescription: Start with a 20% reduction to damage, speed, and defense for 10 seconds. Every 15 seconds gain a 15% increase to damage, speed and defense.
+  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  abilities:
+  - {fileID: 11400000, guid: 5c163120158fc5a4e8b99066f4089527, type: 2}
+  - {fileID: 11400000, guid: ea8255ae273fa1b41a58af0c21f6ff05, type: 2}
