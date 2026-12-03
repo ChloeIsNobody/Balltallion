@@ -48,7 +48,7 @@ MonoBehaviour:
   commonChance: 0.6666667
   rareChance: 0.33333334
   legendaryChance: 0
-  gachaponCapsules: 10
+  gachaponCapsules: 12
   legendaryPrizeCount: 1
   ballPrizes: 2
   commonEquipablePrizes: 3

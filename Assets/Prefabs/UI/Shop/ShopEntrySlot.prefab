@@ -711,7 +711,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Shop.ShopEntrySlot
   ballIconScale: 1.4
-  equipableIconScale: 1.05
+  equipableIconScale: 1
   iconImage: {fileID: 4670756120027194699}
   priceTag: {fileID: 8163813321561280275}
   priceLabel: {fileID: 7162855579762392718}

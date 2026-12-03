@@ -30,15 +30,11 @@ namespace Balltallion.UI.Components
 
         private float timeOffsetReal;
 
-        private void Awake()
+        private void Start()
         {
             originalPosition = transform.localPosition;
             originalRotation = transform.localEulerAngles.z;
             originalScale = transform.localScale;
-        }
-
-        private void Start()
-        {
             StartCoroutine(DelayedStart());
         }
 
