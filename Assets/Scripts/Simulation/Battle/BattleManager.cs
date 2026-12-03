@@ -59,8 +59,8 @@ namespace Balltallion.Simulation.Battle
 
             while (true)
             {
-                bool player1HasBall = playerTeamLoadout1.GetSelectedLoadout().GetBallData();
-                bool player2HasBall = playerTeamLoadout2.GetSelectedLoadout().GetBallData();
+                bool player1HasBall = playerTeamLoadout1.GetSelectedLoadout()?.GetBallData();
+                bool player2HasBall = playerTeamLoadout2.GetSelectedLoadout()?.GetBallData();
                 
                 if (!currentPlayerBall && player1HasBall)
                 {

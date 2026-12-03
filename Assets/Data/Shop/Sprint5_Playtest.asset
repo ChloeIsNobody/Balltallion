@@ -98,4 +98,4 @@ MonoBehaviour:
   ballPrizes: 2
   commonEquipablePrizes: 3
   gachaponStartPrice: 30
-  gachaponPriceIncrease: 15
+  gachaponPriceIncrease: 10

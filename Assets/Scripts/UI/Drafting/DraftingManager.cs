@@ -90,8 +90,13 @@ namespace Balltallion.UI.Drafting
                 (currentPlayer == player1 ? player1ReadyText : player2ReadyText).enabled = true;
             }
 
-            if (AreBothPlayersReady()) SceneManager.LoadScene(nextSceneToLoad);
-            else navigationManager.EndPlayerTurn();
+            if (AreBothPlayersReady())
+            {
+                SceneManager.LoadScene(nextSceneToLoad);
+                return;
+            }
+            if (navigationManager.GetNextPlayer().IsReady()) return;
+            navigationManager.EndPlayerTurn();
         }
 
         private bool IsPlayerReady(LocalPlayerSO player)
