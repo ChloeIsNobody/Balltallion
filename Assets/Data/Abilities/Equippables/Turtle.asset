@@ -28,7 +28,7 @@ MonoBehaviour:
         modifierLabel: Turtle
         statModifiers:
         - stat: 14
-          operation: 1
+          operation: 0
           value: 25
         - stat: 11
           operation: 1

@@ -27,4 +27,4 @@ MonoBehaviour:
       type: {class: DamageTarget, ns: Balltallion.Simulation.Abilities.Effects, asm: Assembly-CSharp}
       data:
         target: 0
-        damage: 3
+        damage: 12

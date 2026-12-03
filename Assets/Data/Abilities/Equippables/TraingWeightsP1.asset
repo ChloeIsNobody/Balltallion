@@ -32,8 +32,8 @@ MonoBehaviour:
           operation: 1
           value: -20
         - stat: 15
-          operation: 1
+          operation: 0
           value: 20
         - stat: 16
-          operation: 1
+          operation: 0
           value: 20

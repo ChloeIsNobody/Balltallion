@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
   designerNotes: Iron Maiden equipable
   displayName: Iron Maiden
-  tooltipDescription: Increase defense by 150% but take 3 damage every second
+  tooltipDescription: Increase toughness by 75% but take 3 damage every second
   icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
   abilities:
   - {fileID: 11400000, guid: 369c49bc2f7a3704687bbe25b247b0aa, type: 2}

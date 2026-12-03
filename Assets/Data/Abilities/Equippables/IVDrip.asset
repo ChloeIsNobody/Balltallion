@@ -23,7 +23,7 @@ MonoBehaviour:
       type: {class: HealTarget, ns: Balltallion.Simulation.Abilities.Effects, asm: Assembly-CSharp}
       data:
         target: 0
-        healing: 2
+        healing: 1
     - rid: 7006836934262128647
       type: {class: OnTimer, ns: Balltallion.Simulation.Abilities.Triggers, asm: Assembly-CSharp}
       data:

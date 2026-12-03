@@ -28,5 +28,5 @@ MonoBehaviour:
         modifierLabel: Iron Maiden
         statModifiers:
         - stat: 14
-          operation: 1
-          value: 150
+          operation: 0
+          value: 75

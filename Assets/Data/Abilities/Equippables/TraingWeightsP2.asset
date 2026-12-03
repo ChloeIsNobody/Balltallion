@@ -32,7 +32,7 @@ MonoBehaviour:
           operation: 1
           value: 40
         - stat: 14
-          operation: 1
+          operation: 0
           value: 40
         - stat: 4
           operation: 1
