@@ -12,6 +12,15 @@ namespace Balltallion.UI.Shop
     public class GachaponMachine : MonoBehaviour
     {
         public event Action OnUsed;
+
+        [Header("Style")]
+        [SerializeField] private Sprite regularCapsule;
+        [SerializeField] private float regularAnimSpeed;
+        [SerializeField] private float regularScale;
+        
+        [SerializeField] private Sprite legendaryCapsule;
+        [SerializeField] private float legendaryAnimSpeed;
+        [SerializeField] private float legendaryScale;
         
         [Header("References")]
         [SerializeField] private Button button;
@@ -23,6 +32,9 @@ namespace Balltallion.UI.Shop
         [SerializeField] private Image legendaryPrizeIcon;
         [SerializeField] private Image gachaponImage;
         [SerializeField] private GameObject statsPanel;
+        [SerializeField] private Animator prizeAnimator;
+        [SerializeField] private Image prizeItemImage;
+        [SerializeField] private Image prizeCapsuleImage;
         
         private ShopDataSO shopData;
         private int capsulesRemaining;
@@ -70,12 +82,30 @@ namespace Balltallion.UI.Shop
             bool canAfford = currentPlayer.GetCoins() >= price;
             if (canAfford)
             {
-                Debug.Log($"You got a {prize?.GetName() ?? "NOTHING :("}!");
                 currentPlayer.RemoveCoins(price);
+                currentPlayer.inventory.AddShopEntry(prize);
                 price += shopData.gachaponPriceIncrease;
                 UpdateGachaponUI();
                 OnUsed?.Invoke();
+                PlayPrizeAnimation(prize);
             }
+        }
+
+        private void PlayPrizeAnimation(ShopEntry prize)
+        {
+            bool isLegendary = prize?.GetRarity() == ShopRarities.Legendary;
+                
+            prizeItemImage.sprite = prize?.GetIcon();
+            prizeItemImage.gameObject.SetActive(prize != null);
+                
+            Sprite capsuleSprite = isLegendary ? legendaryCapsule : regularCapsule;
+            prizeCapsuleImage.sprite = capsuleSprite;
+                
+            float animSpeed = isLegendary ? legendaryAnimSpeed : regularAnimSpeed;
+            float scale = isLegendary ? legendaryScale : regularScale;
+            prizeAnimator.speed = animSpeed;
+            prizeAnimator.transform.localScale = Vector3.one * scale;
+            prizeAnimator.Play("Prize", 0, 0.0f);
         }
         
         public ShopEntry GetCapsule()
@@ -138,7 +168,7 @@ namespace Balltallion.UI.Shop
             legendaryPrizeIcon.sprite = legendaryPrize.GetIcon();
 
             capsulesLabel.text = capsulesRemaining.ToString();
-            percentageLabel.text = $"{Mathf.CeilToInt(100 * (float)1 / capsulesRemaining)}%";
+            percentageLabel.text = $"{(100 * (float)1 / capsulesRemaining):F1}%";
             
             bool isOutOfOrder = IsOutOfOrder();
             percentageLabel.enabled = !isOutOfOrder;

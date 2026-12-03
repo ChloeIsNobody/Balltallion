@@ -118,15 +118,7 @@ namespace Balltallion.Players
             if (coins < shopEntry.GetPrice()) return false;
 
             RemoveCoins(shopEntry.GetPrice());
-            switch (shopEntry)
-            {
-                case BallShopEntry ballShopEntry:
-                    inventory.AddBall(ballShopEntry.GetBallData());
-                    break;
-                case EquipableShopEntry equipableShopEntry:
-                    inventory.AddEquipable(equipableShopEntry.GetEquipableData());
-                    break;
-            }
+            inventory.AddShopEntry(shopEntry);
             
             return true;
         }
