@@ -12,16 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 984678c4a49b4595bf3b888d43e0ef44, type: 3}
   m_Name: LEGENDARY_MAGNET
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
-  designerNotes: 'Cristian: Magnetism / other physical forces (gravity, rope, etc...) might be very interesting to play around with.
-
-
-    I prototyped this using by using the OnTimer trigger to spam knockback towards the opponent, simulating a continuous force applied at all times.
-
-
-    I think it would be beneficial for melee balls to get closer to their opponent. Might be too OP though?
-
-
-    If we like this, I can maybe create an "ApplyConstantForce" effect instead of doing the weird knockback timer.'
+  designerNotes: Placeholder legendary to test gachapon
   displayName: LEGENDARY MAGNET
   tooltipDescription: Magnetically attracts your ball to the opponent!
   icon: {fileID: 21300000, guid: 51faa7b154844f04b833805d75d432b3, type: 3}

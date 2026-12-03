@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Slime Ball
   debugColor: {r: 0.6117647, g: 0.7372549, b: 0.59607846, a: 1}
   ballSprite: {fileID: 21300000, guid: 57f44806ca5d159429cceee039acf668, type: 3}
+  tooltipDescription: NOT FINISHED
   weapon: {fileID: 0}
   activeAbilityPrefab: {fileID: 0}
   innateAbilities: []
