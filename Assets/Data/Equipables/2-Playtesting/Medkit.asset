@@ -15,6 +15,6 @@ MonoBehaviour:
   designerNotes: Medkit equipable
   displayName: Medkit
   tooltipDescription: When you fall to 15% health, heal 25 health
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: 0cd4a833bd2609838a00b23fe0779f9f, type: 3}
   abilities:
   - {fileID: 11400000, guid: 43bd8df5c168c464381e90232a3e578f, type: 2}

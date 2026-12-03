@@ -15,6 +15,6 @@ MonoBehaviour:
   designerNotes: Bag of Marbles equipable
   displayName: Bag of Marbles
   tooltipDescription: When under 25% health > drop 5 marble projectiles
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: 8c8d8151a0aeeea09ab18ad3d3b089ef, type: 3}
   abilities:
   - {fileID: 11400000, guid: 431c9af56118bf34caf460b5636e7a22, type: 2}

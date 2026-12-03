@@ -20,7 +20,7 @@ MonoBehaviour:
   tooltipDescription: 'For the first 15 seconds of battle, you are 20% weaker
 
     Afterwards, you are 40% stronger and 20% bigger'
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: c53ccd6d916335cf7a09f85d46aebeb4, type: 3}
   abilities:
   - {fileID: 11400000, guid: 5c163120158fc5a4e8b99066f4089527, type: 2}
   - {fileID: 11400000, guid: ea8255ae273fa1b41a58af0c21f6ff05, type: 2}

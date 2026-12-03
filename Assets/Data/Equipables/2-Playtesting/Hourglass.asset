@@ -15,6 +15,6 @@ MonoBehaviour:
   designerNotes: Hour Glass equipable
   displayName: Hour Glass
   tooltipDescription: -25% Ability Cooldown
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: cf97498647e0e1b2f85da384f1099b93, type: 3}
   abilities:
   - {fileID: 11400000, guid: e18435e8b38d5114d9a71ed4aab05009, type: 2}

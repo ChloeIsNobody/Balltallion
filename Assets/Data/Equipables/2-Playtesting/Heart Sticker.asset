@@ -15,6 +15,6 @@ MonoBehaviour:
   designerNotes: Heart equipable
   displayName: Heart Sticker
   tooltipDescription: +20% Health
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: 09e2f4fccd930e83cb29c6fcf1c6fddc, type: 3}
   abilities:
   - {fileID: 11400000, guid: 69f1c07f97373b544b27a467103986a3, type: 2}

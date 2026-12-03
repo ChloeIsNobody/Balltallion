@@ -15,6 +15,6 @@ MonoBehaviour:
   designerNotes: Emergency Shield equipable
   displayName: Emergency Shield
   tooltipDescription: Upon taking 25 damage gain a 50% defense boost and increase health by 15 for 5 seconds.
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: 24c30483f608ef949be0ea6c34e67cfe, type: 3}
   abilities:
   - {fileID: 11400000, guid: eb86cea28314bb94b8221578496c193a, type: 2}

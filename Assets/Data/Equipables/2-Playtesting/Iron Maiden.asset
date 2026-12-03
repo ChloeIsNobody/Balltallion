@@ -17,7 +17,7 @@ MonoBehaviour:
   tooltipDescription: '+75% Toughness
 
     Every second > Take 3 damage'
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: a8a59dbaf7241022aa1e756fdec28d1e, type: 3}
   abilities:
   - {fileID: 11400000, guid: 369c49bc2f7a3704687bbe25b247b0aa, type: 2}
   - {fileID: 11400000, guid: fad354deeff765e45b63586a259407df, type: 2}

@@ -15,6 +15,6 @@ MonoBehaviour:
   designerNotes: Bloody Thorn equipable
   displayName: Bloody Thorn
   tooltipDescription: When hurt do 5 damage to opponent
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: a8a59dbaf7241022aa1e756fdec28d1e, type: 3}
   abilities:
   - {fileID: 11400000, guid: 9aa1c2a463078a047bbd71cc21ce37fc, type: 2}

@@ -15,6 +15,6 @@ MonoBehaviour:
   designerNotes: IV Drip Equipable
   displayName: IV Drip
   tooltipDescription: Every second > Heal 1 health
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: b306c1108fbe8505096db49b178721e0, type: 3}
   abilities:
   - {fileID: 11400000, guid: 7d310dcdc4f1adf47baf877d27e267e7, type: 2}

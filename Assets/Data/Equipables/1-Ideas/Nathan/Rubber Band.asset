@@ -15,6 +15,6 @@ MonoBehaviour:
   designerNotes: Rubber Band equipable
   displayName: Rubber Band
   tooltipDescription: Every bounce increase bounciness by 5%
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: a8a59dbaf7241022aa1e756fdec28d1e, type: 3}
   abilities:
   - {fileID: 11400000, guid: 6b409657a44c7c144be55fa92946f80d, type: 2}

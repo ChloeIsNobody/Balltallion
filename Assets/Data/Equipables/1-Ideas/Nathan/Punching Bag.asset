@@ -15,6 +15,6 @@ MonoBehaviour:
   designerNotes: Punching Bag equipable
   displayName: Punching Bag
   tooltipDescription: On contact with an opponent increase attack damage by 5%
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: a8a59dbaf7241022aa1e756fdec28d1e, type: 3}
   abilities:
   - {fileID: 11400000, guid: 69cd60588b09471479087d798c937239, type: 2}
