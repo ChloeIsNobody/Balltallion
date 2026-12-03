@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Audio;
 
 namespace Balltallion.UI.MainMenu
 {
@@ -22,6 +23,10 @@ namespace Balltallion.UI.MainMenu
         [SerializeField] private TextMeshProUGUI countdownText;
         [SerializeField] private int readyCountdownDuration;
         
+        [Header("Audio")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioResource playerReadySound;
+        
         private InputManager inputManager;
         private CanvasGroup currentScreen;
         private bool countdownCompleted;
@@ -36,6 +41,7 @@ namespace Balltallion.UI.MainMenu
         private void Start()
         {
             inputManager = InputManager.Instance;
+            inputManager.OnPlayerReady += PlayReadySound;
         }
 
         private void OnEnable()
@@ -48,6 +54,9 @@ namespace Balltallion.UI.MainMenu
         {
             playerButton.onClick.RemoveAllListeners();
             quitButton.onClick.RemoveAllListeners();
+            
+            if (inputManager != null)
+                inputManager.OnPlayerReady -= PlayReadySound;
         }
 
         private void PlayButtonClicked()
@@ -108,6 +117,12 @@ namespace Balltallion.UI.MainMenu
             CanvasGroupUtilities.SetCanvasGroupEnabled(currentScreen, false);
             CanvasGroupUtilities.SetCanvasGroupEnabled(newScreen, true);
             currentScreen = newScreen;
+        }
+        
+        private void PlayReadySound()
+        {
+            audioSource.resource = playerReadySound;
+            audioSource.Play();
         }
     }
 }
