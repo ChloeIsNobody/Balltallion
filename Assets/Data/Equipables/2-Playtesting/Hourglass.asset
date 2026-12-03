@@ -10,14 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 984678c4a49b4595bf3b888d43e0ef44, type: 3}
-  m_Name: Bandolier
+  m_Name: Hourglass
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
-  designerNotes: 
-  displayName: Space Helmet
-  tooltipDescription: 'On Ability Used > Shoot a ring of 6 bullets
-
-    +2 seconds to Ability Cooldown'
-  icon: {fileID: 21300000, guid: 8e0a3b41cf5a8a640a5daffc234e6c7a, type: 3}
+  designerNotes: Hour Glass equipable
+  displayName: Hour Glass
+  tooltipDescription: -25% Ability Cooldown
+  icon: {fileID: 21300000, guid: cf97498647e0e1b2f85da384f1099b93, type: 3}
   abilities:
-  - {fileID: 11400000, guid: e2c67187f63d6fb44bc6ad53ab80a617, type: 2}
-  - {fileID: 11400000, guid: a56e2a152eebd21469eb04d34701acaf, type: 2}
+  - {fileID: 11400000, guid: e18435e8b38d5114d9a71ed4aab05009, type: 2}

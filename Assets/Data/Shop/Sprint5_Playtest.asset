@@ -12,36 +12,81 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0d668dfe1338de44810347ac3bbe0bb, type: 3}
   m_Name: Sprint5_Playtest
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.UI.Shop.ShopDataSO
-  firstPlayerCoins: 175
-  secondPlayerCoins: 150
-  ballsToStock: 3
-  equipablesToStock: 4
+  firstPlayerCoins: 500
+  secondPlayerCoins: 550
+  ballsToStock: 4
+  equipablesToStock: 5
   restockOnPurchase: 1
   ballEntries:
-  - price: 30
+  - price: 50
     data: {fileID: 11400000, guid: 131d1d28007976146a1896b198dca18e, type: 2}
-  - price: 30
+  - price: 50
     data: {fileID: 11400000, guid: 2c9c25aaf7416b442a1254b4ca8912b0, type: 2}
-  - price: 30
+  - price: 50
     data: {fileID: 11400000, guid: 7add25fc1726dd140a31850e574c4c6d, type: 2}
-  - price: 30
+  - price: 50
     data: {fileID: 11400000, guid: 275044196b37e77498f1abb202e0612f, type: 2}
-  commonEquipables: 2
-  rareEquipables: 1
-  legendaryEquipables: 1
+  commonEquipables: 6
+  rareEquipables: 9
+  legendaryEquipables: 4
   equipableEntries:
-  - price: 10
+  - price: 25
     rarity: 1
     data: {fileID: 11400000, guid: 9ea39494ab519b041bd5b8df4ae9f3b0, type: 2}
-  - price: 15
-    rarity: 1
-    data: {fileID: 11400000, guid: 273546e630c8300499d0fff555cc0b13, type: 2}
   - price: 25
+    rarity: 1
+    data: {fileID: 11400000, guid: 55e295b035b598e4d9439c431dcf3796, type: 2}
+  - price: 25
+    rarity: 1
+    data: {fileID: 11400000, guid: b65ad599e9caba540954c1b2172628cf, type: 2}
+  - price: 25
+    rarity: 1
+    data: {fileID: 11400000, guid: 7b19f40604d1ec64dac8280214ea6982, type: 2}
+  - price: 25
+    rarity: 1
+    data: {fileID: 11400000, guid: dfd946416889d4848acbb1480cecaa41, type: 2}
+  - price: 25
+    rarity: 1
+    data: {fileID: 11400000, guid: 2435f48222728aa41ba3b4b6c9834434, type: 2}
+  - price: 75
+    rarity: 2
+    data: {fileID: 11400000, guid: 772a05fa68e13b44590ae0a3d3368bc8, type: 2}
+  - price: 75
+    rarity: 2
+    data: {fileID: 11400000, guid: 273546e630c8300499d0fff555cc0b13, type: 2}
+  - price: 75
     rarity: 2
     data: {fileID: 11400000, guid: 569f82476c81f7fd19e77b139b1b9116, type: 2}
-  - price: 25
+  - price: 75
+    rarity: 2
+    data: {fileID: 11400000, guid: 4b3fa506193929a4abdce826a5876e0e, type: 2}
+  - price: 75
+    rarity: 2
+    data: {fileID: 11400000, guid: 86ee71d98ecfd4548a0962127f1cb83e, type: 2}
+  - price: 75
+    rarity: 2
+    data: {fileID: 11400000, guid: d131b1a93638e9a41b568d4ac336b510, type: 2}
+  - price: 75
+    rarity: 2
+    data: {fileID: 11400000, guid: cef78829efec207459445d10b28b7541, type: 2}
+  - price: 75
+    rarity: 2
+    data: {fileID: 11400000, guid: 1c21ed6998830794f8a17eeb7707f1fa, type: 2}
+  - price: 75
+    rarity: 2
+    data: {fileID: 11400000, guid: 536137953d586f74da4782a9549e156e, type: 2}
+  - price: 150
     rarity: 3
-    data: {fileID: 11400000, guid: 2dc640a4e1fce744ea7526367ba4e548, type: 2}
+    data: {fileID: 11400000, guid: 814c7cf17103f1c4c80735523a9a2358, type: 2}
+  - price: 150
+    rarity: 3
+    data: {fileID: 11400000, guid: 747da7cb7a58cdb4b9e83900c1cea10d, type: 2}
+  - price: 150
+    rarity: 3
+    data: {fileID: 11400000, guid: 9303917121ee13d4c84521af74337811, type: 2}
+  - price: 150
+    rarity: 3
+    data: {fileID: 11400000, guid: 9730bcb74071d5e409881542b7013146, type: 2}
   commonSpawnWeight: 10
   rareSpawnWeight: 5
   legendarySpawnWeight: 0
@@ -52,5 +97,5 @@ MonoBehaviour:
   legendaryPrizeCount: 1
   ballPrizes: 2
   commonEquipablePrizes: 3
-  gachaponStartPrice: 15
-  gachaponPriceIncrease: 5
+  gachaponStartPrice: 30
+  gachaponPriceIncrease: 10

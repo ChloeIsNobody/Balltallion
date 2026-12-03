@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 984678c4a49b4595bf3b888d43e0ef44, type: 3}
+  m_Name: Training Weights
+  m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
+  designerNotes: 'Training Weights equipable
+
+
+    Use flat additive for vulnerability and weakness'
+  displayName: Training Weights
+  tooltipDescription: 'For the first 15 seconds of battle, you are 20% weaker
+
+    Afterwards, you are 40% stronger and 20% bigger'
+  icon: {fileID: 21300000, guid: c53ccd6d916335cf7a09f85d46aebeb4, type: 3}
+  abilities:
+  - {fileID: 11400000, guid: 5c163120158fc5a4e8b99066f4089527, type: 2}
+  - {fileID: 11400000, guid: ea8255ae273fa1b41a58af0c21f6ff05, type: 2}

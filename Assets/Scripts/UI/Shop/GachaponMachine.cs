@@ -4,6 +4,7 @@ using Balltallion.Players;
 using Balltallion.UI.Components.Navigation;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
@@ -21,6 +22,11 @@ namespace Balltallion.UI.Shop
         [SerializeField] private Sprite legendaryCapsule;
         [SerializeField] private float legendaryAnimSpeed;
         [SerializeField] private float legendaryScale;
+
+        [Header("Audio")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioResource gachaponFailSound;
+        [SerializeField] private AudioResource gachaponSuccessSound;
         
         [Header("References")]
         [SerializeField] private Button button;
@@ -107,6 +113,17 @@ namespace Balltallion.UI.Shop
             prizeAnimator.speed = animSpeed;
             prizeAnimator.transform.localScale = Vector3.one * scale;
             prizeAnimator.Play("Prize", 0, 0.0f);
+
+            if (isLegendary)
+            {
+                audioSource.resource = gachaponSuccessSound;
+                audioSource.Play();
+            }
+            else
+            {
+                audioSource.resource = gachaponFailSound;
+                audioSource.Play();
+            }
         }
         
         public ShopEntry GetCapsule()
