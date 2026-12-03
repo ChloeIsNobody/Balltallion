@@ -1,5 +1,6 @@
 ﻿using Balltallion.Players;
 using Balltallion.Simulation.Abilities;
+using Balltallion.UI.Components.Navigation;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,7 @@ namespace Balltallion.UI.Drafting
     {
         [SerializeField] private int equipableSlotIdx;
         [SerializeField] private Image equipableIcon;
+        [SerializeField] private TooltipHaver tooltipHaver;
         
         private LocalPlayerSO player;
         private int ballSlotIdx;
@@ -41,6 +43,9 @@ namespace Balltallion.UI.Drafting
             EquipableDataSO equipableData = trackedBallLoadout?.GetEquipableAtIdx(equipableSlotIdx);
             equipableIcon.sprite = equipableData?.icon;
             equipableIcon.enabled = equipableData;
+            tooltipHaver.SetTitle(equipableData?.displayName ?? "");
+            tooltipHaver.SetDescription(equipableData?.tooltipDescription ?? "");
+            tooltipHaver.enabled = equipableData != null;
         }
     }
 }

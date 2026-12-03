@@ -80,9 +80,9 @@ namespace Balltallion.UI.Components.Navigation
         private void UpdateTooltip()
         {
             TooltipHaver tooltipHaver = targetSelectable?.GetComponent<TooltipHaver>();
-            bool hasTooltip = tooltipHaver;
+            bool hasTooltip = tooltipHaver && tooltipHaver.enabled;
             tooltipObject.SetActive(hasTooltip);
-            if (tooltipHaver && tooltipHaver.enabled)
+            if (hasTooltip)
             {
                 tooltipTitle.text = tooltipHaver.GetTitle();
                 tooltipDescription.text = tooltipHaver.GetDescription();
