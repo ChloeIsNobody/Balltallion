@@ -15,6 +15,9 @@ MonoBehaviour:
   displayName: Samurai Ball
   debugColor: {r: 0.92549026, g: 0.30588236, b: 0.34509805, a: 1}
   ballSprite: {fileID: 21300000, guid: 76952a10fefc5a2428c78d60c37e1fd2, type: 3}
+  tooltipDescription: 'Spins two small swords around itself
+
+    Active  Ability: SWEEP'
   weapon: {fileID: 11400000, guid: 92a0826bf65bcfa4a9129a25ebc6c2e6, type: 2}
   activeAbilityPrefab: {fileID: 6873439986824680292, guid: 2a9d41ecceeacb74d8c8cb353678165b, type: 3}
   innateAbilities: []
