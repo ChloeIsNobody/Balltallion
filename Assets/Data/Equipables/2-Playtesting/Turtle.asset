@@ -17,6 +17,6 @@ MonoBehaviour:
   tooltipDescription: '+25% Toughness
 
     -20% Move Speed, Attack Speed'
-  icon: {fileID: 21300000, guid: 7a4540da25ad5eb4e82b04d3f38523ab, type: 3}
+  icon: {fileID: 21300000, guid: eb310d03b5954754cb4a1a04c3b11d37, type: 3}
   abilities:
   - {fileID: 11400000, guid: dfe9976a0111a17439ae2a44a7578808, type: 2}

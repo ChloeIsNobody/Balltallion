@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bandolier
   m_EditorClassIdentifier: Assembly-CSharp::Balltallion.Simulation.Abilities.EquipableDataSO
   designerNotes: 
-  displayName: Space Helmet
+  displayName: Bandolier
   tooltipDescription: 'On Ability Used > Shoot a ring of 6 bullets
 
     +2 seconds to Ability Cooldown'

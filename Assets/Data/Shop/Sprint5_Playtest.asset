@@ -97,5 +97,5 @@ MonoBehaviour:
   legendaryPrizeCount: 1
   ballPrizes: 2
   commonEquipablePrizes: 3
-  gachaponStartPrice: 15
-  gachaponPriceIncrease: 5
+  gachaponStartPrice: 30
+  gachaponPriceIncrease: 15
